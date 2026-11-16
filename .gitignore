@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Secrets and local config
+.env
+.env.local
+.env.*.local
+auth.json
+
+# Playwright output
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
