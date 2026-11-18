@@ -3,20 +3,24 @@ import { Page } from '@playwright/test';
 export class LoginPage {
   constructor(private page: Page) {}
 
-  emailInput = this.page.getByRole('textbox', { name: 'Email' })
-  passwordInput = this.page.getByRole('textbox', { name: 'Hasło' })
-  loginButton = this.page.getByRole('button', { name: 'Zaloguj się' }) 
+  emailInput = this.page.getByRole('textbox', { name: 'Email' });
+  passwordInput = this.page.getByRole('textbox', { name: 'Hasło' });
+  loginButton = this.page.getByRole('button', { name: 'Zaloguj się' });
 
   async login(email: string, password: string): Promise<void> {
     await this.enterLoginCredentials(email, password);
     await this.loginButton.click();
   }
 
-  async enterLoginCredentials(
-    email: string,
-    password: string,
-  ): Promise<void> {
+  async enterLoginCredentials(email: string, password: string): Promise<void> {
     await this.emailInput.fill(email);
     await this.passwordInput.fill(password);
+  }
+
+  async goToRegisterPage(): Promise<void> {
+    const registerLink = this.page.getByRole('link', {
+      name: 'Zarejestruj się',
+    });
+    await registerLink.click();
   }
 }

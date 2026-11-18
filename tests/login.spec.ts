@@ -11,7 +11,7 @@ test.describe('Login tests', () => {
     loginPage = new LoginPage(page);
   });
 
-  test('successful login with valid credentials', async ({ page }) => {
+  test('TC-04: successful login with valid credentials', async ({ page }) => {
     // Arrange
     const validEmail = loginData.validEmail;
     const validPassword = loginData.validPassword;
