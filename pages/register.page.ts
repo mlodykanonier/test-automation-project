@@ -12,7 +12,8 @@ export class RegisterPage {
     name: 'Powtórz hasło',
   });
   registerButton = this.page.getByRole('button', { name: 'Zarejestruj się' });
-
+  emailAlreadyExistsError = this.page.getByText('Podany adres e-mail jest już');
+  
   async submitRegistration(email: string, password: string): Promise<void> {
     await this.enterRegistrationCredentials(email, password, password);
     await this.registerButton.click();

@@ -10,6 +10,8 @@ test.describe('Register tests', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
     registerPage = new RegisterPage(page);
+    const loginPage = new LoginPage(page);
+    await loginPage.goToRegisterPage();
   });
 
   test('TC-01: successful registration with valid data', async ({ page }) => {
@@ -18,13 +20,25 @@ test.describe('Register tests', () => {
     const validPassword = loginData.validPassword;
 
     // Act
-    const loginPage = new LoginPage(page);
-    await loginPage.goToRegisterPage();
     await registerPage.submitRegistration(uniqueEmail, validPassword);
 
     // Assert
     const diaryPage = new DiaryPage(page);
     await expect(page).toHaveURL(/\/diary$/);
     await expect(diaryPage.logoutButton).toBeVisible();
+  });
+
+  test('TC-02.1: registration with an already registered email', async ({
+    page,
+  }) => {
+    // Arrange
+    const registeredEmail = loginData.validEmail;
+    const validPassword = loginData.validPassword;
+
+    // Act
+    await registerPage.submitRegistration(registeredEmail, validPassword);
+
+    // Assert
+    await expect(registerPage.emailAlreadyExistsError).toBeVisible();
   });
 });
