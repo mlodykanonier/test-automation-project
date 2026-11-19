@@ -20,7 +20,10 @@ test.describe('Register tests', () => {
     const validPassword = loginData.validPassword;
 
     // Act
-    await registerPage.submitRegistration(uniqueEmail, validPassword);
+    await registerPage.submitRegistration(
+      loginData.uniqueEmail(),
+      loginData.validPassword,
+    );
 
     // Assert
     const diaryPage = new DiaryPage(page);
@@ -40,5 +43,22 @@ test.describe('Register tests', () => {
 
     // Assert
     await expect(registerPage.emailAlreadyExistsError).toBeVisible();
+  });
+
+  test('TC-02.2: unsuccessful registration with too short password', async ({
+    page,
+  }) => {
+    // Arrange
+    const uniqueEmail = loginData.uniqueEmail;
+    const shortPassword = loginData.shortPassword;
+
+    // Act
+    await registerPage.submitRegistration(
+      loginData.uniqueEmail(),
+      shortPassword,
+    );
+
+    // Assert
+    await expect(registerPage.incorrectCharacterLengthError).toBeVisible();
   });
 });

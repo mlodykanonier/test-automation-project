@@ -13,7 +13,8 @@ export class RegisterPage {
   });
   registerButton = this.page.getByRole('button', { name: 'Zarejestruj się' });
   emailAlreadyExistsError = this.page.getByText('Podany adres e-mail jest już');
-  
+  incorrectCharacterLengthError = this.page.getByText('Hasło musi mieć od 8 do 128');
+
   async submitRegistration(email: string, password: string): Promise<void> {
     await this.enterRegistrationCredentials(email, password, password);
     await this.registerButton.click();
