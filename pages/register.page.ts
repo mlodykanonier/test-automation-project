@@ -13,10 +13,16 @@ export class RegisterPage {
   });
   registerButton = this.page.getByRole('button', { name: 'Zarejestruj się' });
   emailAlreadyExistsError = this.page.getByText('Podany adres e-mail jest już');
-  incorrectCharacterLengthError = this.page.getByText('Hasło musi mieć od 8 do 128');
-
-  async submitRegistration(email: string, password: string): Promise<void> {
-    await this.enterRegistrationCredentials(email, password, password);
+  incorrectCharacterLengthError = this.page.getByText(
+    'Hasło musi mieć od 8 do 128',
+  );
+  mismatchedPasswordsError = this.page.getByText('Hasła nie są zgodne');
+  async submitRegistration(
+    email: string,
+    password: string,
+    confirmPassword: string = password,
+  ): Promise<void> {
+    await this.enterRegistrationCredentials(email, password, confirmPassword);
     await this.registerButton.click();
   }
 

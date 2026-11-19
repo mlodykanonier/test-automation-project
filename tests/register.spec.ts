@@ -78,4 +78,23 @@ test.describe('Register tests', () => {
     // Assert
     await expect(registerPage.incorrectCharacterLengthError).toBeVisible();
   });
+
+  test('TC-02.4: unsuccessful registration with mismatched passwords', async ({
+    page,
+  }) => {
+    // Arrange
+    const uniqueEmail = loginData.uniqueEmail;
+    const validPassword = loginData.validPassword;
+    const mismatchedPassword = loginData.mismatchedPassword;
+
+    // Act
+    await registerPage.submitRegistration(
+      loginData.uniqueEmail(),
+      validPassword,
+      mismatchedPassword,
+    );
+
+    // Assert
+    await expect(registerPage.mismatchedPasswordsError).toBeVisible();
+  });
 });

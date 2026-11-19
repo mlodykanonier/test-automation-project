@@ -3,6 +3,7 @@ const PASSWORD_MAX_LENGTH = 128;
 export const loginData = {
   validEmail: 'tester-1@nutrilog.test',
   validPassword: 'D7c96ff5@',
+  mismatchedPassword: 'D7c96fe5@',
   shortPassword: 'D7c96ff',
   maxPassword: 'Ab1!'.repeat(PASSWORD_MAX_LENGTH / 4),
   tooLongPassword: 'Ab1!'.repeat(PASSWORD_MAX_LENGTH / 4) + 'Z',
