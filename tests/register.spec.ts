@@ -61,4 +61,21 @@ test.describe('Register tests', () => {
     // Assert
     await expect(registerPage.incorrectCharacterLengthError).toBeVisible();
   });
+
+  test('TC-02.3: unsuccessful registration with too long password', async ({
+    page,
+  }) => {
+    // Arrange
+    const uniqueEmail = loginData.uniqueEmail;
+    const tooLongPassword = loginData.tooLongPassword;
+
+    // Act
+    await registerPage.submitRegistration(
+      loginData.uniqueEmail(),
+      tooLongPassword,
+    );
+
+    // Assert
+    await expect(registerPage.incorrectCharacterLengthError).toBeVisible();
+  });
 });
