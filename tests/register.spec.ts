@@ -16,14 +16,11 @@ test.describe('Register tests', () => {
 
   test('TC-01: successful registration with valid data', async ({ page }) => {
     // Arrange
-    const uniqueEmail = loginData.uniqueEmail;
+    const uniqueEmail = loginData.uniqueEmail();
     const validPassword = loginData.validPassword;
 
     // Act
-    await registerPage.submitRegistration(
-      loginData.uniqueEmail(),
-      loginData.validPassword,
-    );
+    await registerPage.submitRegistration(uniqueEmail, validPassword);
 
     // Assert
     const diaryPage = new DiaryPage(page);
@@ -49,14 +46,11 @@ test.describe('Register tests', () => {
     page,
   }) => {
     // Arrange
-    const uniqueEmail = loginData.uniqueEmail;
+    const uniqueEmail = loginData.uniqueEmail();
     const shortPassword = loginData.shortPassword;
 
     // Act
-    await registerPage.submitRegistration(
-      loginData.uniqueEmail(),
-      shortPassword,
-    );
+    await registerPage.submitRegistration(uniqueEmail, shortPassword);
 
     // Assert
     await expect(registerPage.incorrectCharacterLengthError).toBeVisible();
@@ -66,14 +60,11 @@ test.describe('Register tests', () => {
     page,
   }) => {
     // Arrange
-    const uniqueEmail = loginData.uniqueEmail;
+    const uniqueEmail = loginData.uniqueEmail();
     const tooLongPassword = loginData.tooLongPassword;
 
     // Act
-    await registerPage.submitRegistration(
-      loginData.uniqueEmail(),
-      tooLongPassword,
-    );
+    await registerPage.submitRegistration(uniqueEmail, tooLongPassword);
 
     // Assert
     await expect(registerPage.incorrectCharacterLengthError).toBeVisible();
