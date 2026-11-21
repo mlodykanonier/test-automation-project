@@ -15,13 +15,41 @@ test.describe('Login tests', () => {
     // Arrange
     const validEmail = loginData.validEmail;
     const validPassword = loginData.validPassword;
-    
+
     // Act
-    await loginPage.login(validEmail, validPassword); 
-  
+    await loginPage.login(validEmail, validPassword);
+
     // Assert
     const diaryPage = new DiaryPage(page);
     await expect(page).toHaveURL(/\/diary$/);
     await expect(diaryPage.logoutButton).toBeVisible();
+  });
+
+  test('TC-04.1: unsuccessful login with existing email and incorrect password', async ({
+    page,
+  }) => {
+    // Arrange
+    const validEmail = loginData.validEmail;
+    const wrongPassword = loginData.mismatchedPassword;
+
+    // Act
+    await loginPage.login(validEmail, wrongPassword);
+
+    // Assert
+    await expect(page.getByText('Nieprawidłowe dane logowania.')).toBeVisible();
+  });
+
+  test('TC-04.2: unsuccessful login with unregistered email', async ({
+    page,
+  }) => {
+    // Arrange
+    const unregisteredEmail = loginData.uniqueEmail();
+    const validPassword = loginData.validPassword;
+
+    // Act
+    await loginPage.login(unregisteredEmail, validPassword);
+
+    // Assert
+    await expect(page.getByText('Nieprawidłowe dane logowania.')).toBeVisible();
   });
 });
