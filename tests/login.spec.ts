@@ -67,4 +67,21 @@ test.describe('Login tests', () => {
     await expect(page).toHaveURL(/\/login$/);
     await expect(loginPage.loginPageHeader).toBeVisible();
   });
+
+  test('TC-05.2: logged-out user cannot access the diary', async ({ page }) => {
+    // Arrange
+    const validEmail = loginData.validEmail;
+    const validPassword = loginData.validPassword;
+    await loginPage.login(validEmail, validPassword);
+
+    // Act
+    const diaryPage = new DiaryPage(page);
+    await diaryPage.logoutButton.click();
+    await page.goto('/diary');
+
+    // Assert
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(loginPage.loginPageHeader).toBeVisible();
+    await expect(diaryPage.logoutButton).not.toBeVisible();
+  });
 });
