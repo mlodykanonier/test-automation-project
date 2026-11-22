@@ -84,4 +84,21 @@ test.describe('Login tests', () => {
     await expect(loginPage.loginPageHeader).toBeVisible();
     await expect(diaryPage.logoutButton).not.toBeVisible();
   });
+
+  test('TC-05.3: logged-out user cannot access the new product form', async ({ page }) => {
+    // Arrange
+    const validEmail = loginData.validEmail;
+    const validPassword = loginData.validPassword;
+    await loginPage.login(validEmail, validPassword);
+
+    // Act
+    const diaryPage = new DiaryPage(page);
+    await diaryPage.logoutButton.click();
+    await page.goto('/products/new');
+
+    // Assert
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(loginPage.loginPageHeader).toBeVisible();
+    await expect(diaryPage.logoutButton).not.toBeVisible();
+  });
 });
