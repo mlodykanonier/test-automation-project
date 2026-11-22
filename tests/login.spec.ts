@@ -52,4 +52,19 @@ test.describe('Login tests', () => {
     // Assert
     await expect(page.getByText('Nieprawidłowe dane logowania.')).toBeVisible();
   });
+
+  test('TC-05.1: successful logout', async ({ page }) => {
+    // Arrange
+    const validEmail = loginData.validEmail;
+    const validPassword = loginData.validPassword;
+    await loginPage.login(validEmail, validPassword);
+
+    // Act
+    const diaryPage = new DiaryPage(page);
+    await diaryPage.logoutButton.click();
+
+    // Assert
+    await expect(page).toHaveURL(/\/login$/);
+    await expect(loginPage.loginPageHeader).toBeVisible();
+  });
 });

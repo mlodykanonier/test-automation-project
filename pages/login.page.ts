@@ -6,6 +6,7 @@ export class LoginPage {
   emailInput = this.page.getByRole('textbox', { name: 'Email' });
   passwordInput = this.page.getByRole('textbox', { name: 'Hasło' });
   loginButton = this.page.getByRole('button', { name: 'Zaloguj się' });
+  loginPageHeader = this.page.getByRole('heading', { name: 'Logowanie' });
 
   async login(email: string, password: string): Promise<void> {
     await this.enterLoginCredentials(email, password);
