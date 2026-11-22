@@ -1,7 +1,8 @@
 import { Page } from '@playwright/test';
+import { TopMenuComponents } from '../components/top-menu.components';
 
 export class DiaryPage {
   constructor(private page: Page) {}
 
-  logoutButton = this.page.getByRole('button', { name: 'Wyloguj' });
+  topMenu = new TopMenuComponents(this.page);
 }

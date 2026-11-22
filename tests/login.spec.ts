@@ -23,7 +23,7 @@ test.describe('Login tests', () => {
     // Assert
     const diaryPage = new DiaryPage(page);
     await expect(page).toHaveURL(/\/diary$/);
-    await expect(diaryPage.logoutButton).toBeVisible();
+    await expect(diaryPage.topMenu.logoutButton).toBeVisible();
   });
 
   test('TC-04.1: unsuccessful login with existing email and incorrect password', async ({
@@ -62,7 +62,7 @@ test.describe('Login tests', () => {
 
     // Act
     const diaryPage = new DiaryPage(page);
-    await diaryPage.logoutButton.click();
+    await diaryPage.topMenu.logoutButton.click();
 
     // Assert
     await expect(page).toHaveURL(/\/login$/);
@@ -77,13 +77,13 @@ test.describe('Login tests', () => {
 
     // Act
     const diaryPage = new DiaryPage(page);
-    await diaryPage.logoutButton.click();
+    await diaryPage.topMenu.logoutButton.click();
     await page.goto('/diary');
 
     // Assert
     await expect(page).toHaveURL(/\/login$/);
     await expect(loginPage.loginPageHeader).toBeVisible();
-    await expect(diaryPage.logoutButton).not.toBeVisible();
+    await expect(diaryPage.topMenu.logoutButton).not.toBeVisible();
   });
 
   test('TC-05.3: logged-out user cannot access the new product form', async ({
@@ -96,13 +96,13 @@ test.describe('Login tests', () => {
 
     // Act
     const diaryPage = new DiaryPage(page);
-    await diaryPage.logoutButton.click();
+    await diaryPage.topMenu.logoutButton.click();
     await page.goto('/products/new');
 
     // Assert
     await expect(page).toHaveURL(/\/login$/);
     await expect(loginPage.loginPageHeader).toBeVisible();
-    await expect(diaryPage.logoutButton).not.toBeVisible();
+    await expect(diaryPage.topMenu.logoutButton).not.toBeVisible();
   });
 
   test('TC-05.4: logged-out user cannot access the profile', async ({
@@ -115,13 +115,13 @@ test.describe('Login tests', () => {
 
     // Act
     const diaryPage = new DiaryPage(page);
-    await diaryPage.logoutButton.click();
+    await diaryPage.topMenu.logoutButton.click();
     await page.goto('/profile');
 
     // Assert
     await expect(page).toHaveURL(/\/login$/);
     await expect(loginPage.loginPageHeader).toBeVisible();
-    await expect(diaryPage.logoutButton).not.toBeVisible();
+    await expect(diaryPage.topMenu.logoutButton).not.toBeVisible();
   });
 
   test('TC-05.5: registration page is accessible without logging in', async ({

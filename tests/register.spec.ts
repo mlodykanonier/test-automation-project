@@ -25,7 +25,7 @@ test.describe('Register tests', () => {
     // Assert
     const diaryPage = new DiaryPage(page);
     await expect(page).toHaveURL(/\/diary$/);
-    await expect(diaryPage.logoutButton).toBeVisible();
+    await expect(diaryPage.topMenu.logoutButton).toBeVisible();
   });
 
   test('TC-02.1: registration with an already registered email', async ({
