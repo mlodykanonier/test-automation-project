@@ -17,6 +17,7 @@ export class RegisterPage {
     'Hasło musi mieć od 8 do 128',
   );
   mismatchedPasswordsError = this.page.getByText('Hasła nie są zgodne');
+  registerPageHeader = this.page.getByRole('heading', { name: 'Rejestracja' });
   async submitRegistration(
     email: string,
     password: string,

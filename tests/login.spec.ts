@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { loginData } from '../test-data/login.data';
 import { LoginPage } from '../pages/login.page';
 import { DiaryPage } from '../pages/diary.page';
+import { RegisterPage } from '../pages/register.page';
 
 test.describe('Login tests', () => {
   let loginPage: LoginPage;
@@ -85,7 +86,9 @@ test.describe('Login tests', () => {
     await expect(diaryPage.logoutButton).not.toBeVisible();
   });
 
-  test('TC-05.3: logged-out user cannot access the new product form', async ({ page }) => {
+  test('TC-05.3: logged-out user cannot access the new product form', async ({
+    page,
+  }) => {
     // Arrange
     const validEmail = loginData.validEmail;
     const validPassword = loginData.validPassword;
@@ -102,7 +105,9 @@ test.describe('Login tests', () => {
     await expect(diaryPage.logoutButton).not.toBeVisible();
   });
 
-  test('TC-05.4: logged-out user cannot access the profile', async ({ page }) => {
+  test('TC-05.4: logged-out user cannot access the profile', async ({
+    page,
+  }) => {
     // Arrange
     const validEmail = loginData.validEmail;
     const validPassword = loginData.validPassword;
@@ -117,5 +122,19 @@ test.describe('Login tests', () => {
     await expect(page).toHaveURL(/\/login$/);
     await expect(loginPage.loginPageHeader).toBeVisible();
     await expect(diaryPage.logoutButton).not.toBeVisible();
+  });
+
+  test('TC-05.5: registration page is accessible without logging in', async ({
+    page,
+  }) => {
+    // Arrange: empty, as the test starts from the login page    
+
+    // Act    
+    await page.goto('/register');
+
+    // Assert
+    const registerPage = new RegisterPage(page);
+    await expect(page).toHaveURL(/\/register$/);    
+    await expect(registerPage.registerPageHeader).toBeVisible();
   });
 });
