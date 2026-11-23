@@ -44,4 +44,29 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.productList).toBeVisible();
     await expect(diaryPage.productList).toContainText('89 kcal/100g');
   });
+
+  test('TC-07.1: unsuccessful product search with random query', async ({
+    page,
+  }) => {
+    // Arrange
+    const randomSearchQuery = 'xyz123';
+
+    // Act
+    await diaryPage.searchInput.fill(randomSearchQuery);
+
+    // Assert
+    await expect(diaryPage.emptyListMessage).toBeVisible();
+  });
+
+  test('TC-07.2: successful product list clear', async ({ page }) => {
+    // Arrange
+    const fullSearchQuery = 'banan';
+
+    // Act
+    await diaryPage.searchInput.fill(fullSearchQuery);
+    await diaryPage.searchInput.clear();
+
+    // Assert
+    await expect(diaryPage.productList).not.toBeVisible();
+  });
 });
