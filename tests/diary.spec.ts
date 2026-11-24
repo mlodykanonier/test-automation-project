@@ -69,4 +69,21 @@ test.describe('Diary tests', () => {
     // Assert
     await expect(diaryPage.productList).not.toBeVisible();
   });
+
+  test('TC-08: successful add a product to the diary', async ({ page }) => {
+    // Arrange
+    const fullSearchQuery = 'banan';
+
+    // Act
+    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
+
+    // Assert
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).toBeVisible();
+    await expect(diaryPage.dailySummarySection).toContainText('178');
+    await expect(diaryPage.dayTotalProtein).toContainText('2.2');
+    await expect(diaryPage.dayTotalFat).toContainText('0.6');
+    await expect(diaryPage.dayTotalCarbs).toContainText('45.6');
+  });
 });
