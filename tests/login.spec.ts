@@ -38,6 +38,7 @@ test.describe('Login tests', () => {
 
     // Assert
     await expect(page.getByText('Nieprawidłowe dane logowania.')).toBeVisible();
+    await expect(page).toHaveURL(/\/login$/);
   });
 
   test('TC-04.2: unsuccessful login with unregistered email', async ({
@@ -52,6 +53,7 @@ test.describe('Login tests', () => {
 
     // Assert
     await expect(page.getByText('Nieprawidłowe dane logowania.')).toBeVisible();
+    await expect(page).toHaveURL(/\/login$/);
   });
 
   test('TC-05.1: successful logout', async ({ page }) => {
