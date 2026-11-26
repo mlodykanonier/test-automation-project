@@ -86,4 +86,25 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.dayTotalFat).toContainText('0.6');
     await expect(diaryPage.dayTotalCarbs).toContainText('45.6');
   });
+
+  test('TC-09.1: unsuccessful add of a product with weight below the minimum (0 g)', async ({
+    page,
+  }) => {
+    // Arrange
+    const fullSearchQuery = 'banan';
+
+    // Act
+    await diaryPage.selectProduct(fullSearchQuery);
+    await diaryPage.fillEntryForm('breakfast', '0');
+    await diaryPage.submitEntry();
+
+    // Assert
+    await expect(diaryPage.entryFormError).toHaveText(
+      'Gramatura musi być większa od 0.',
+    );
+    await expect(diaryPage.addEntryDialog).toBeVisible();
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).not.toBeVisible();
+  });
 });

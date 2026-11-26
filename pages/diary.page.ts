@@ -22,13 +22,27 @@ export class DiaryPage {
   dayTotalProtein = this.page.getByTestId('day-total-protein');
   dayTotalFat = this.page.getByTestId('day-total-fat')
   dayTotalCarbs = this.page.getByTestId('day-total-carbs');
+  entryFormError = this.addEntryDialog.getByRole('alert');
   
-  async addProductToMeal(productName: string, mealType: string, weight: string): Promise<void> {
-    await this.searchInput.fill(productName);
-    await this.productList.click();
-    await this.mealSelectList.selectOption(mealType);
-    await this.productWeightInput.fill(weight);
-    await this.addProductButton.click();
-    await this.addEntryDialog.waitFor({ state: 'hidden' });
-  }
+  async selectProduct(productName: string): Promise<void> {
+  await this.searchInput.fill(productName);
+  await this.productList.filter({ hasText: productName }).first().click();
+}
+
+async fillEntryForm(mealType: string, weight: string): Promise<void> {
+  await this.mealSelectList.selectOption(mealType);
+  await this.productWeightInput.fill(weight);
+}
+
+async submitEntry(): Promise<void> {
+  await this.addProductButton.click();
+}
+
+// happy path only: waits until the dialog closes
+async addProductToMeal(productName: string, mealType: string, weight: string): Promise<void> {
+  await this.selectProduct(productName);
+  await this.fillEntryForm(mealType, weight);
+  await this.submitEntry();
+  await this.addEntryDialog.waitFor({ state: 'hidden' });
+}
 }
