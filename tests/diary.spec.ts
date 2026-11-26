@@ -125,4 +125,22 @@ test.describe('Diary tests', () => {
     ).toBeVisible();
     await expect(diaryPage.dailySummarySection).toContainText('1');
   });
+
+  test('TC-09.3: successful add of a product with the maximum weight (5000 g)', async ({
+    page,
+  }) => {
+    // Arrange
+    const fullSearchQuery = 'banan';
+
+    // Act
+    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '5000');
+
+    // Assert
+    await expect(diaryPage.entryFormError).not.toBeVisible();
+    await expect(diaryPage.addEntryDialog).not.toBeVisible();
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).toBeVisible();
+    await expect(diaryPage.dailySummarySection).toContainText('4450');
+  });
 });
