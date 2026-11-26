@@ -107,4 +107,22 @@ test.describe('Diary tests', () => {
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).not.toBeVisible();
   });
+
+  test('TC-09.2: successful add of a product with the minimum weight (1 g)', async ({
+    page,
+  }) => {
+    // Arrange
+    const fullSearchQuery = 'banan';
+
+    // Act
+    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '1');
+
+    // Assert
+    await expect(diaryPage.entryFormError).not.toBeVisible();
+    await expect(diaryPage.addEntryDialog).not.toBeVisible();
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).toBeVisible();
+    await expect(diaryPage.dailySummarySection).toContainText('1');
+  });
 });
