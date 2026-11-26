@@ -8,7 +8,12 @@ export class LoginPage {
   loginButton = this.page.getByRole('button', { name: 'Zaloguj się' });
   loginPageHeader = this.page.getByRole('heading', { name: 'Logowanie' });
 
+  // happy path only: waits until the user lands on the diary
   async login(email: string, password: string): Promise<void> {
+    await this.submitLogin(email, password);
+    await this.page.waitForURL('**/diary');
+  }
+  async submitLogin(email: string, password: string): Promise<void> {
     await this.enterLoginCredentials(email, password);
     await this.loginButton.click();
   }

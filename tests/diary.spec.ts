@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/login.page';
 import { loginData } from '../test-data/login.data';
 import { DiaryPage } from '../pages/diary.page';
+import { dateData } from '../test-data/date.data';
 
 test.describe('Diary tests', () => {
   let diaryPage: DiaryPage;
@@ -72,6 +73,7 @@ test.describe('Diary tests', () => {
 
   test('TC-08: successful add a product to the diary', async ({ page }) => {
     // Arrange
+    await diaryPage.goto(dateData.TC_08);
     const fullSearchQuery = 'banan';
 
     // Act
@@ -91,6 +93,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
+    await diaryPage.goto(dateData.TC_09_1);
     const fullSearchQuery = 'banan';
 
     // Act
@@ -112,6 +115,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
+    await diaryPage.goto(dateData.TC_09_2);
     const fullSearchQuery = 'banan';
 
     // Act
@@ -130,6 +134,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
+    await diaryPage.goto(dateData.TC_09_3);
     const fullSearchQuery = 'banan';
 
     // Act
@@ -142,5 +147,27 @@ test.describe('Diary tests', () => {
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).toBeVisible();
     await expect(diaryPage.dailySummarySection).toContainText('4450');
+  });
+
+  test('TC-09.4: unsuccessful add of a product with weight above the maximum (5001 g)', async ({
+    page,
+  }) => {
+    // Arrange
+    await diaryPage.goto(dateData.TC_09_4);
+    const fullSearchQuery = 'banan';
+
+    // Act
+    await diaryPage.selectProduct(fullSearchQuery);
+    await diaryPage.fillEntryForm('breakfast', '5001');
+    await diaryPage.submitEntry();
+
+    // Assert
+    await expect(diaryPage.entryFormError).toHaveText(
+      'Gramatura nie może przekraczać 5000 g.',
+    );
+    await expect(diaryPage.addEntryDialog).toBeVisible();
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).not.toBeVisible();
   });
 });

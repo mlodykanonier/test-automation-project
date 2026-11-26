@@ -34,7 +34,7 @@ test.describe('Login tests', () => {
     const wrongPassword = loginData.mismatchedPassword;
 
     // Act
-    await loginPage.login(validEmail, wrongPassword);
+    await loginPage.submitLogin(validEmail, wrongPassword);
 
     // Assert
     await expect(page.getByText('Nieprawidłowe dane logowania.')).toBeVisible();
@@ -48,7 +48,7 @@ test.describe('Login tests', () => {
     const validPassword = loginData.validPassword;
 
     // Act
-    await loginPage.login(unregisteredEmail, validPassword);
+    await loginPage.submitLogin(unregisteredEmail, validPassword);
 
     // Assert
     await expect(page.getByText('Nieprawidłowe dane logowania.')).toBeVisible();
@@ -127,14 +127,14 @@ test.describe('Login tests', () => {
   test('TC-05.5: registration page is accessible without logging in', async ({
     page,
   }) => {
-    // Arrange: empty, as the test starts from the login page    
+    // Arrange: empty, as the test starts from the login page
 
-    // Act    
+    // Act
     await page.goto('/register');
 
     // Assert
     const registerPage = new RegisterPage(page);
-    await expect(page).toHaveURL(/\/register$/);    
+    await expect(page).toHaveURL(/\/register$/);
     await expect(registerPage.registerPageHeader).toBeVisible();
   });
 });
