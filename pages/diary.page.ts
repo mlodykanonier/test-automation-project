@@ -13,6 +13,9 @@ export class DiaryPage {
   productWeightInput = this.page.locator('#grams');
   addEntryDialog = this.page.getByRole('dialog', { name: 'Dodaj wpis' });
   editEntryDialog = this.page.getByRole('dialog', { name: 'Edytuj wpis' });
+  removeEntryDialog = this.page.getByRole('dialog', {
+    name: 'Potwierdź usunięcie',
+  });
   addProductButton = this.page.getByRole('button', { name: 'Dodaj' });
   productInMealRow = this.page.getByTestId('entry-row');
   breakfastMealSection = this.page.getByTestId('meal-breakfast');
@@ -29,6 +32,13 @@ export class DiaryPage {
   editEntryFormError = this.editEntryDialog.getByRole('alert');
   saveEditedProductWeightButton = this.page.getByRole('button', {
     name: 'Zapisz',
+  });
+  removeEntryButton = this.page.getByRole('button', { name: 'Usuń wpis' });
+  confirmRemoveEntryButton = this.removeEntryDialog.getByRole('button', {
+    name: 'Usuń',
+  });
+  cancelRemoveEntryButton = this.removeEntryDialog.getByRole('button', {
+    name: 'Anuluj',
   });
 
   async selectProduct(productName: string): Promise<void> {
@@ -69,5 +79,16 @@ export class DiaryPage {
   async editProductWeight(newWeight: string): Promise<void> {
     await this.fillEditProductWeightForm(newWeight);
     await this.editEntryDialog.waitFor({ state: 'hidden' });
+  }
+
+  async cancelRemoveProductFromMeal(): Promise<void> {
+    await this.removeEntryButton.click();
+    await this.cancelRemoveEntryButton.click();
+  }
+
+  async removeProductFromMeal(): Promise<void> {
+    await this.removeEntryButton.click();
+    await this.confirmRemoveEntryButton.click();
+    await this.removeEntryDialog.waitFor({ state: 'hidden' });
   }
 }
