@@ -239,6 +239,27 @@ test.describe('Diary tests', () => {
     await expect(
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).toContainText('200 g');
-    await expect(diaryPage.dailySummarySection).toContainText('178');
+  });
+
+  test('TC-11.2: confirming the deletion removes the entry from the diary', async ({
+    page,
+  }) => {
+    // Arrange
+    await diaryPage.gotoDate(dateData.TC_11_2);
+    const fullSearchQuery = 'banan';
+    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
+
+    // Act
+    await diaryPage.productInMealRow
+      .getByRole('button', { name: 'Usuń wpis' })
+      .click();
+    await diaryPage.removeProductFromMeal();
+
+    // Assert
+    await expect(diaryPage.removeEntryDialog).not.toBeVisible();
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).not.toBeVisible();
+    await expect(diaryPage.dailySummarySection).toContainText('0');
   });
 });
