@@ -5,7 +5,8 @@ export const dateData = {
   TC_09_2: '2031-02-10',
   TC_09_3: '2031-03-10',
   TC_09_4: '2031-03-20',
-  TC_10: '2031-04-10',
+  TC_10_1: '2031-04-10',
+  TC_10_2: '2031-04-20',
   TC_11: '2031-05-10',
   TC_14: '2031-06-10', // the neighbouring days (06-09, 06-11) are reserved for previous/next day navigation
   TC_15: '2031-07-10',

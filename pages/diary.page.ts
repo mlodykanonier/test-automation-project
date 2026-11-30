@@ -12,6 +12,7 @@ export class DiaryPage {
   mealSelectList = this.page.getByLabel('Posiłek');
   productWeightInput = this.page.locator('#grams');
   addEntryDialog = this.page.getByRole('dialog', { name: 'Dodaj wpis' });
+  editEntryDialog = this.page.getByRole('dialog', { name: 'Edytuj wpis' });
   addProductButton = this.page.getByRole('button', { name: 'Dodaj' });
   productInMealRow = this.page.getByTestId('entry-row');
   breakfastMealSection = this.page.getByTestId('meal-breakfast');
@@ -25,6 +26,9 @@ export class DiaryPage {
   dayTotalFat = this.page.getByTestId('day-total-fat');
   dayTotalCarbs = this.page.getByTestId('day-total-carbs');
   entryFormError = this.addEntryDialog.getByRole('alert');
+  saveEditedProductWeightButton = this.page.getByRole('button', {
+    name: 'Zapisz',
+  });
 
   async selectProduct(productName: string): Promise<void> {
     await this.searchInput.fill(productName);
@@ -52,7 +56,17 @@ export class DiaryPage {
     await this.addEntryDialog.waitFor({ state: 'hidden' });
   }
 
-  async goto(date: string): Promise<void> {
+  async gotoDate(date: string): Promise<void> {
     await this.page.goto(`/diary?date=${date}`);
+  }
+
+  async fillEditProductWeightForm(newWeight: string): Promise<void> {
+    await this.productWeightInput.fill(newWeight);
+    await this.saveEditedProductWeightButton.click();
+  }
+
+  async editProductWeight(newWeight: string): Promise<void> {
+    await this.fillEditProductWeightForm(newWeight);
+    await this.editEntryDialog.waitFor({ state: 'hidden' });
   }
 }

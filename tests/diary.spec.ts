@@ -73,7 +73,7 @@ test.describe('Diary tests', () => {
 
   test('TC-08: successful add a product to the diary', async ({ page }) => {
     // Arrange
-    await diaryPage.goto(dateData.TC_08);
+    await diaryPage.gotoDate(dateData.TC_08);
     const fullSearchQuery = 'banan';
 
     // Act
@@ -93,7 +93,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.goto(dateData.TC_09_1);
+    await diaryPage.gotoDate(dateData.TC_09_1);
     const fullSearchQuery = 'banan';
 
     // Act
@@ -115,7 +115,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.goto(dateData.TC_09_2);
+    await diaryPage.gotoDate(dateData.TC_09_2);
     const fullSearchQuery = 'banan';
 
     // Act
@@ -134,7 +134,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.goto(dateData.TC_09_3);
+    await diaryPage.gotoDate(dateData.TC_09_3);
     const fullSearchQuery = 'banan';
 
     // Act
@@ -153,7 +153,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.goto(dateData.TC_09_4);
+    await diaryPage.gotoDate(dateData.TC_09_4);
     const fullSearchQuery = 'banan';
 
     // Act
@@ -169,5 +169,23 @@ test.describe('Diary tests', () => {
     await expect(
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).not.toBeVisible();
+  });
+
+  test('TC-10.1: successful edit of an entry weight with a valid value', async ({
+    page,
+  }) => {
+    // Arrange
+    await diaryPage.gotoDate(dateData.TC_10_1);
+    const fullSearchQuery = 'banan';
+    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
+
+    // Act
+    await diaryPage.productInMealRow.getByRole('button', { name: 'Edytuj' }).click();
+    await diaryPage.editProductWeight('150');    
+
+    // Assert
+    await expect(diaryPage.entryFormError).not.toBeVisible();
+    await expect(diaryPage.editEntryDialog).not.toBeVisible();    
+    await expect(diaryPage.dailySummarySection).toContainText('134');
   });
 });
