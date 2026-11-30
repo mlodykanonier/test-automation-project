@@ -189,6 +189,9 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.editEntryFormError).not.toBeVisible();
     await expect(diaryPage.editEntryDialog).not.toBeVisible();
     await expect(diaryPage.dailySummarySection).toContainText('134');
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).toContainText('150 g');
   });
 
   test('TC-10.2: unsuccessful edit of an entry weight with a value out of range', async ({
@@ -210,5 +213,9 @@ test.describe('Diary tests', () => {
       'Gramatura musi być większa od 0.',
     );
     await expect(diaryPage.editEntryDialog).toBeVisible();
+    await expect(diaryPage.dailySummarySection).toContainText('178');
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).toContainText('200 g');
   });
 });
