@@ -180,12 +180,35 @@ test.describe('Diary tests', () => {
     await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
 
     // Act
-    await diaryPage.productInMealRow.getByRole('button', { name: 'Edytuj' }).click();
-    await diaryPage.editProductWeight('150');    
+    await diaryPage.productInMealRow
+      .getByRole('button', { name: 'Edytuj' })
+      .click();
+    await diaryPage.editProductWeight('150');
 
     // Assert
-    await expect(diaryPage.entryFormError).not.toBeVisible();
-    await expect(diaryPage.editEntryDialog).not.toBeVisible();    
+    await expect(diaryPage.editEntryFormError).not.toBeVisible();
+    await expect(diaryPage.editEntryDialog).not.toBeVisible();
     await expect(diaryPage.dailySummarySection).toContainText('134');
+  });
+
+  test('TC-10.2: unsuccessful edit of an entry weight with a value out of range', async ({
+    page,
+  }) => {
+    // Arrange
+    await diaryPage.gotoDate(dateData.TC_10_2);
+    const fullSearchQuery = 'banan';
+    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
+
+    // Act
+    await diaryPage.productInMealRow
+      .getByRole('button', { name: 'Edytuj' })
+      .click();
+    await diaryPage.fillEditProductWeightForm('0');
+
+    // Assert
+    await expect(diaryPage.editEntryFormError).toHaveText(
+      'Gramatura musi być większa od 0.',
+    );
+    await expect(diaryPage.editEntryDialog).toBeVisible();
   });
 });

@@ -26,6 +26,7 @@ export class DiaryPage {
   dayTotalFat = this.page.getByTestId('day-total-fat');
   dayTotalCarbs = this.page.getByTestId('day-total-carbs');
   entryFormError = this.addEntryDialog.getByRole('alert');
+  editEntryFormError = this.editEntryDialog.getByRole('alert');
   saveEditedProductWeightButton = this.page.getByRole('button', {
     name: 'Zapisz',
   });
