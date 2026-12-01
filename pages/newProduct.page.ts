@@ -1,5 +1,6 @@
 import { Page } from '@playwright/test';
 import { TopMenuComponents } from '../components/top-menu.components';
+import { NewProduct } from '../test-data/product.data';
 
 export class NewProductPage {
   constructor(private page: Page) {}
@@ -28,28 +29,16 @@ export class NewProductPage {
 
   addNewProductSuccessMessage = this.page.getByRole('alert');
 
-  async fillNewProductForm(
-    name: string,
-    calories: string,
-    protein: string,
-    fat: string,
-    carbs: string,
-  ) {
-    await this.newProductNameInput.fill(name);
-    await this.newProductCaloriesInput.fill(calories);
-    await this.newProductProteinInput.fill(protein);
-    await this.newProductFatInput.fill(fat);
-    await this.newProductCarbsInput.fill(carbs);
-  }
+  async fillNewProductForm(product: NewProduct): Promise<void> {
+  await this.newProductNameInput.fill(product.name);
+  await this.newProductCaloriesInput.fill(product.kcal);
+  await this.newProductProteinInput.fill(product.protein);
+  await this.newProductFatInput.fill(product.fat);
+  await this.newProductCarbsInput.fill(product.carbs);
+}
 
-  async submitNewProductForm(
-    name: string,
-    calories: string,
-    protein: string,
-    fat: string,
-    carbs: string,
-  ) {
-    await this.fillNewProductForm(name, calories, protein, fat, carbs);
-    await this.addNewProductSubmitButton.click();
-  }
+async submitNewProductForm(product: NewProduct): Promise<void> {
+  await this.fillNewProductForm(product);
+  await this.addNewProductSubmitButton.click();
+}
 }
