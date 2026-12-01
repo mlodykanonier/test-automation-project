@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/login.page';
 import { loginData } from '../test-data/login.data';
 import { DiaryPage } from '../pages/diary.page';
+import { NewProductPage } from '../pages/newProduct.page';
 import { dateData } from '../test-data/date.data';
 
 test.describe('Diary tests', () => {
@@ -261,5 +262,27 @@ test.describe('Diary tests', () => {
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).not.toBeVisible();
     await expect(diaryPage.dailySummarySection).toContainText('0');
+  });
+
+  test('TC-12.1: successful add of a custom product', async ({ page }) => {
+    // Arrange
+    let productName = 'Custom Product';
+    await diaryPage.topMenu.newProductLink.click();
+
+    // Act
+    const newProductPage = new NewProductPage(page);
+    await newProductPage.submitNewProductForm(
+      productName,
+      '100',
+      '10',
+      '5',
+      '20',
+    );
+
+    // Assert
+    await expect(newProductPage.addNewProductSuccessMessage).toBeVisible();
+    await expect(newProductPage.addNewProductSuccessMessage).toContainText(
+      productName,
+    );
   });
 });

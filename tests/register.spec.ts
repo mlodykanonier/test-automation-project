@@ -74,13 +74,13 @@ test.describe('Register tests', () => {
     page,
   }) => {
     // Arrange
-    const uniqueEmail = loginData.uniqueEmail;
+    const uniqueEmail = loginData.uniqueEmail();
     const validPassword = loginData.validPassword;
     const mismatchedPassword = loginData.mismatchedPassword;
 
     // Act
     await registerPage.submitRegistration(
-      loginData.uniqueEmail(),
+      uniqueEmail,
       validPassword,
       mismatchedPassword,
     );
