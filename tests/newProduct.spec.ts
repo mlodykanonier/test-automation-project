@@ -50,9 +50,9 @@ test.describe('Product tests', () => {
       ...productData.customProduct,
       name: productData.uniqueProductName(),
     };
+    await newProductPage.submitNewProductForm(product);
 
     // Act
-    await newProductPage.submitNewProductForm(product);
     await page.goBack();
     await expect(page).toHaveURL(/\/diary/);
     await diaryPage.searchInput.fill(product.name);
