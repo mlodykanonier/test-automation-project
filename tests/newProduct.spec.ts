@@ -4,6 +4,7 @@ import { loginData } from '../test-data/login.data';
 import { DiaryPage } from '../pages/diary.page';
 import { NewProductPage } from '../pages/newProduct.page';
 import { NewProduct, productData } from '../test-data/product.data';
+import { dateData } from '../test-data/date.data';
 
 test.describe('Product tests', () => {
   let newProductPage: NewProductPage;
@@ -51,6 +52,9 @@ test.describe('Product tests', () => {
       name: productData.uniqueProductName(),
     };
     await newProductPage.submitNewProductForm(product);
+    await expect(newProductPage.addNewProductSuccessMessage).toContainText(
+      product.name,
+    );
 
     // Act
     await page.goBack();
@@ -60,5 +64,46 @@ test.describe('Product tests', () => {
     // Assert
     await expect(diaryPage.productList).toBeVisible();
     await expect(diaryPage.productList).toContainText(product.kcal);
+  });
+
+  test('TC-12.3: custom product is not visible to another user', async ({
+    page,
+    browser,
+  }) => {
+    // Arrange: author (default page, logged in by beforeEach) saves the product
+    const diaryPage = new DiaryPage(page);
+    await diaryPage.topMenu.newProductLink.click();
+
+    const product: NewProduct = {
+      ...productData.customProduct,
+      name: productData.uniqueProductName(),
+    };
+    await newProductPage.submitNewProductForm(product);
+    await expect(newProductPage.addNewProductSuccessMessage).toContainText(
+      product.name,
+    );
+
+    // Arrange: observer logs in in a separate browser context
+    const observerContext = await browser.newContext();
+    try {
+      const observerPage = await observerContext.newPage();
+      const observerLoginPage = new LoginPage(observerPage);
+      const observerDiaryPage = new DiaryPage(observerPage);
+
+      await observerPage.goto('/login');
+      await observerLoginPage.login(
+        loginData.observerEmail,
+        loginData.validPassword,
+      );
+
+      // Act
+      await observerDiaryPage.searchInput.fill(product.name);
+
+      // Assert
+      await expect(observerDiaryPage.emptyListMessage).toBeVisible();
+      await expect(observerDiaryPage.productList).toHaveCount(0);
+    } finally {
+      await observerContext.close();
+    }
   });
 });
