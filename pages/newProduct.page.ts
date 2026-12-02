@@ -27,7 +27,7 @@ export class NewProductPage {
     name: 'Zapisz produkt',
   });
 
-  addNewProductSuccessMessage = this.page.getByRole('alert');
+  addNewProductMessage = this.page.getByRole('alert');
 
   async fillNewProductForm(product: NewProduct): Promise<void> {
   await this.newProductNameInput.fill(product.name);

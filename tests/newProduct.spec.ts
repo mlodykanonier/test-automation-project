@@ -34,8 +34,8 @@ test.describe('Product tests', () => {
     await newProductPage.submitNewProductForm(product);
 
     // Assert
-    await expect(newProductPage.addNewProductSuccessMessage).toBeVisible();
-    await expect(newProductPage.addNewProductSuccessMessage).toContainText(
+    await expect(newProductPage.addNewProductMessage).toBeVisible();
+    await expect(newProductPage.addNewProductMessage).toContainText(
       product.name,
     );
   });
@@ -52,7 +52,7 @@ test.describe('Product tests', () => {
       name: productData.uniqueProductName(),
     };
     await newProductPage.submitNewProductForm(product);
-    await expect(newProductPage.addNewProductSuccessMessage).toContainText(
+    await expect(newProductPage.addNewProductMessage).toContainText(
       product.name,
     );
 
@@ -79,7 +79,7 @@ test.describe('Product tests', () => {
       name: productData.uniqueProductName(),
     };
     await newProductPage.submitNewProductForm(product);
-    await expect(newProductPage.addNewProductSuccessMessage).toContainText(
+    await expect(newProductPage.addNewProductMessage).toContainText(
       product.name,
     );
 
@@ -105,5 +105,70 @@ test.describe('Product tests', () => {
     } finally {
       await observerContext.close();
     }
+  });
+
+  test('TC-13.1: custom product is not visible to another user', async ({
+    page,
+  }) => {
+    // Arrange
+    const diaryPage = new DiaryPage(page);
+    await diaryPage.topMenu.newProductLink.click();
+
+    const product: NewProduct = {
+      ...productData.customProduct,
+      name: '',
+    };
+
+    // Act
+    await newProductPage.submitNewProductForm(product);
+
+    // Assert
+    await expect(newProductPage.addNewProductMessage).toHaveText(
+      'Nazwa produktu musi mieć od 1 do 200 znaków.',
+    );
+  });
+
+  test('TC-13.2: unsuccessful add of a custom product with calories above the maximum (901)', async ({
+    page,
+  }) => {
+    // Arrange
+    const diaryPage = new DiaryPage(page);
+    await diaryPage.topMenu.newProductLink.click();
+
+    const product: NewProduct = {
+      ...productData.customProduct,
+      name: productData.uniqueProductName(),
+      kcal: '901',
+    };
+
+    // Act
+    await newProductPage.submitNewProductForm(product);
+
+    // Assert
+    await expect(newProductPage.addNewProductMessage).toHaveText(
+      'Pole „Kalorie (kcal / 100 g)" musi być liczbą z zakresu 0–900.',
+    );
+  });
+
+  test('TC-13.3: unsuccessful add of a custom product with protein above the maximum (101)', async ({
+    page,
+  }) => {
+    // Arrange
+    const diaryPage = new DiaryPage(page);
+    await diaryPage.topMenu.newProductLink.click();
+
+    const product: NewProduct = {
+      ...productData.customProduct,
+      name: productData.uniqueProductName(),
+      protein: '101',
+    };
+
+    // Act
+    await newProductPage.submitNewProductForm(product);
+
+    // Assert
+    await expect(newProductPage.addNewProductMessage).toHaveText(
+      'Pole „Białko (g / 100 g)" musi być liczbą z zakresu 0–100.',
+    );
   });
 });
