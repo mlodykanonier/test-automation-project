@@ -61,11 +61,11 @@ test.describe('Diary tests', () => {
   });
 
   test('TC-07.2: successful product list clear', async ({ page }) => {
-    // Arrange
-    const fullSearchQuery = 'banan';
+    // Arrange: empty
+    
 
     // Act
-    await diaryPage.searchInput.fill(fullSearchQuery);
+    await diaryPage.searchInput.fill('banan');
     await diaryPage.searchInput.clear();
 
     // Assert
@@ -74,11 +74,10 @@ test.describe('Diary tests', () => {
 
   test('TC-08: successful add a product to the diary', async ({ page }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_08);
-    const fullSearchQuery = 'banan';
+    await diaryPage.gotoDate(dateData.TC_08);    
 
     // Act
-    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
+    await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Assert
     await expect(
@@ -94,11 +93,9 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_1);
-    const fullSearchQuery = 'banan';
-
+    await diaryPage.gotoDate(dateData.TC_09_1);    
     // Act
-    await diaryPage.selectProduct(fullSearchQuery);
+    await diaryPage.selectProduct('banan');
     await diaryPage.fillEntryForm('breakfast', '0');
     await diaryPage.submitEntry();
 
@@ -116,11 +113,10 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_2);
-    const fullSearchQuery = 'banan';
+    await diaryPage.gotoDate(dateData.TC_09_2);    
 
     // Act
-    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '1');
+    await diaryPage.addProductToMeal('banan', 'breakfast', '1');
 
     // Assert
     await expect(diaryPage.entryFormError).not.toBeVisible();
@@ -135,11 +131,10 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_3);
-    const fullSearchQuery = 'banan';
+    await diaryPage.gotoDate(dateData.TC_09_3);    
 
     // Act
-    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '5000');
+    await diaryPage.addProductToMeal('banan', 'breakfast', '5000');
 
     // Assert
     await expect(diaryPage.entryFormError).not.toBeVisible();
@@ -154,11 +149,9 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_4);
-    const fullSearchQuery = 'banan';
-
+    await diaryPage.gotoDate(dateData.TC_09_4);    
     // Act
-    await diaryPage.selectProduct(fullSearchQuery);
+    await diaryPage.selectProduct('banan');
     await diaryPage.fillEntryForm('breakfast', '5001');
     await diaryPage.submitEntry();
 
@@ -176,9 +169,8 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_10_1);
-    const fullSearchQuery = 'banan';
-    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
+    await diaryPage.gotoDate(dateData.TC_10_1);    
+    await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
     await diaryPage.productInMealRow
@@ -199,9 +191,8 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_10_2);
-    const fullSearchQuery = 'banan';
-    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
+    await diaryPage.gotoDate(dateData.TC_10_2);    
+    await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
     await diaryPage.productInMealRow
@@ -224,9 +215,8 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_11_1);
-    const fullSearchQuery = 'banan';
-    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
+    await diaryPage.gotoDate(dateData.TC_11_1);    
+    await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
     await diaryPage.productInMealRow
@@ -246,9 +236,8 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_11_2);
-    const fullSearchQuery = 'banan';
-    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
+    await diaryPage.gotoDate(dateData.TC_11_2);    
+    await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
     await diaryPage.productInMealRow
@@ -268,9 +257,31 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_14_1_BASE);
-    const fullSearchQuery = 'banan';
-    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
+    await diaryPage.gotoDate(dateData.TC_14_1_BASE);    
+    await diaryPage.addProductToMeal('banan', 'breakfast', '200');
+
+    // Act
+    await diaryPage.moveToNextDayButton.click();
+
+    // Assert
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).not.toBeVisible();
+    await expect(diaryPage.dailySummarySection).toContainText('0');
+    await expect(page.locator('h1')).toHaveText(
+      `Dziennik: ${dateData.TC_14_1_TARGET}`,
+    );
+    await expect(page).toHaveURL(
+      new RegExp(`/diary\\?date=${dateData.TC_14_1_TARGET}$`),
+    );
+  });
+
+  test('TC-14.2: successful navigation to the previous day with the previous day buttonn', async ({
+    page,
+  }) => {
+    // Arrange
+    await diaryPage.gotoDate(dateData.TC_14_1_BASE);    
+    await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
     await diaryPage.moveToNextDayButton.click();
