@@ -263,4 +263,28 @@ test.describe('Diary tests', () => {
     ).not.toBeVisible();
     await expect(diaryPage.dailySummarySection).toContainText('0');
   });
+
+  test('TC-14.1: successful navigation to the next day with the next day button', async ({
+    page,
+  }) => {
+    // Arrange
+    await diaryPage.gotoDate(dateData.TC_14_1_BASE);
+    const fullSearchQuery = 'banan';
+    await diaryPage.addProductToMeal(fullSearchQuery, 'breakfast', '200');
+
+    // Act
+    await diaryPage.moveToNextDayButton.click();
+
+    // Assert
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).not.toBeVisible();
+    await expect(diaryPage.dailySummarySection).toContainText('0');
+    await expect(page.locator('h1')).toHaveText(
+      `Dziennik: ${dateData.TC_14_1_TARGET}`,
+    );
+    await expect(page).toHaveURL(
+      new RegExp(`/diary\\?date=${dateData.TC_14_1_TARGET}$`),
+    );
+  });
 });

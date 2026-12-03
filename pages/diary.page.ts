@@ -40,6 +40,13 @@ export class DiaryPage {
   cancelRemoveEntryButton = this.removeEntryDialog.getByRole('button', {
     name: 'Anuluj',
   });
+  moveToPreviousDayButton = this.page.getByRole('button', {
+    name: '← Poprzedni dzień',
+  });
+  moveToNextDayButton = this.page.getByRole('button', {
+    name: 'Następny dzień →',
+  });
+  selectedDateInput = this.page.getByRole('textbox', { name: 'Data' });
 
   async selectProduct(productName: string): Promise<void> {
     await this.searchInput.fill(productName);
