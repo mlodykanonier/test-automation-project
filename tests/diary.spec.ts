@@ -62,7 +62,6 @@ test.describe('Diary tests', () => {
 
   test('TC-07.2: successful product list clear', async ({ page }) => {
     // Arrange: empty
-    
 
     // Act
     await diaryPage.searchInput.fill('banan');
@@ -74,7 +73,7 @@ test.describe('Diary tests', () => {
 
   test('TC-08: successful add a product to the diary', async ({ page }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_08);    
+    await diaryPage.gotoDate(dateData.TC_08);
 
     // Act
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
@@ -93,7 +92,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_1);    
+    await diaryPage.gotoDate(dateData.TC_09_1);
     // Act
     await diaryPage.selectProduct('banan');
     await diaryPage.fillEntryForm('breakfast', '0');
@@ -113,7 +112,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_2);    
+    await diaryPage.gotoDate(dateData.TC_09_2);
 
     // Act
     await diaryPage.addProductToMeal('banan', 'breakfast', '1');
@@ -131,7 +130,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_3);    
+    await diaryPage.gotoDate(dateData.TC_09_3);
 
     // Act
     await diaryPage.addProductToMeal('banan', 'breakfast', '5000');
@@ -149,7 +148,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_4);    
+    await diaryPage.gotoDate(dateData.TC_09_4);
     // Act
     await diaryPage.selectProduct('banan');
     await diaryPage.fillEntryForm('breakfast', '5001');
@@ -169,7 +168,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_10_1);    
+    await diaryPage.gotoDate(dateData.TC_10_1);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
@@ -191,7 +190,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_10_2);    
+    await diaryPage.gotoDate(dateData.TC_10_2);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
@@ -215,7 +214,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_11_1);    
+    await diaryPage.gotoDate(dateData.TC_11_1);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
@@ -236,7 +235,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_11_2);    
+    await diaryPage.gotoDate(dateData.TC_11_2);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
@@ -257,7 +256,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_14_1_BASE);    
+    await diaryPage.gotoDate(dateData.TC_14_1_BASE);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
@@ -268,7 +267,7 @@ test.describe('Diary tests', () => {
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).not.toBeVisible();
     await expect(diaryPage.dailySummarySection).toContainText('0');
-    await expect(page.locator('h1')).toHaveText(
+    await expect(diaryPage.diaryHeading).toHaveText(
       `Dziennik: ${dateData.TC_14_1_TARGET}`,
     );
     await expect(page).toHaveURL(
@@ -280,22 +279,34 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_14_1_BASE);    
+    await diaryPage.gotoDate(dateData.TC_14_2_BASE);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
-
-    // Act
-    await diaryPage.moveToNextDayButton.click();
-
-    // Assert
+    await diaryPage.gotoDate(dateData.TC_14_2_START);
+    await expect(page).toHaveURL(
+      new RegExp(`/diary\\?date=${dateData.TC_14_2_START}$`),
+    );
     await expect(
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).not.toBeVisible();
-    await expect(diaryPage.dailySummarySection).toContainText('0');
-    await expect(page.locator('h1')).toHaveText(
-      `Dziennik: ${dateData.TC_14_1_TARGET}`,
-    );
+    ).toHaveCount(0);
+
+    // Act
+    await diaryPage.moveToPreviousDayButton.click();
+
+    // Assert
     await expect(page).toHaveURL(
-      new RegExp(`/diary\\?date=${dateData.TC_14_1_TARGET}$`),
+      new RegExp(`/diary\\?date=${dateData.TC_14_2_BASE}$`),
     );
+    await expect(diaryPage.diaryHeading).toHaveText(
+      `Dziennik: ${dateData.TC_14_2_BASE}`,
+    );
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).toHaveCount(1);
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).toContainText('Banan');
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).toContainText('200 g');
   });
 });

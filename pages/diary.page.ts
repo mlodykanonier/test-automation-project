@@ -47,6 +47,7 @@ export class DiaryPage {
     name: 'Następny dzień →',
   });
   selectedDateInput = this.page.getByRole('textbox', { name: 'Data' });
+  diaryHeading = this.page.locator('h1');
 
   async selectProduct(productName: string): Promise<void> {
     await this.searchInput.fill(productName);
