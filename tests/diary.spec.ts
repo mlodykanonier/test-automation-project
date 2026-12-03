@@ -309,4 +309,29 @@ test.describe('Diary tests', () => {
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).toContainText('200 g');
   });
+
+  test('TC-14.3: successful navigation to a selected day with the date picker', async ({
+    page,
+  }) => {
+    // Arrange
+    await diaryPage.gotoDate(dateData.TC_14_3_BASE);
+    await diaryPage.addProductToMeal('banan', 'breakfast', '200');
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).toHaveCount(1);
+
+    // Act
+    await diaryPage.selectedDateInput.fill(dateData.TC_14_3_TARGET);
+
+    // Assert
+    await expect(page).toHaveURL(
+      new RegExp(`/diary\\?date=${dateData.TC_14_3_TARGET}$`),
+    );
+    await expect(diaryPage.diaryHeading).toHaveText(
+      `Dziennik: ${dateData.TC_14_3_TARGET}`,
+    );
+    await expect(
+      diaryPage.breakfastMealSection.getByTestId('entry-row'),
+    ).toHaveCount(0);
+  });
 });
