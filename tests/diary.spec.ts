@@ -334,4 +334,29 @@ test.describe('Diary tests', () => {
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).toHaveCount(0);
   });
+
+  test('TC-14.4.1: previous day button is disabled on the minimum date (2000-01-01)', async ({
+    page,
+  }) => {
+    // Arrange        
+
+    // Act
+    await diaryPage.gotoDate(dateData.minDate);
+
+    // Assert
+    await expect(diaryPage.moveToPreviousDayButton).toBeDisabled();
+  });
+
+  test('TC-14.4.2: next day button is disabled on the maximum date (2100-12-31)', async ({
+    page,
+  }) => {
+    // Arrange
+
+    // Act
+    await diaryPage.gotoDate(dateData.maxDate);
+
+    // Assert
+    await expect(diaryPage.moveToNextDayButton).toBeDisabled();  
+  });
+  
 });
