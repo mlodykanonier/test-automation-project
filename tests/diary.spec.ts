@@ -338,7 +338,7 @@ test.describe('Diary tests', () => {
   test('TC-14.4.1: previous day button is disabled on the minimum date (2000-01-01)', async ({
     page,
   }) => {
-    // Arrange        
+    // Arrange
 
     // Act
     await diaryPage.gotoDate(dateData.minDate);
@@ -356,7 +356,38 @@ test.describe('Diary tests', () => {
     await diaryPage.gotoDate(dateData.maxDate);
 
     // Assert
-    await expect(diaryPage.moveToNextDayButton).toBeDisabled();  
+    await expect(diaryPage.moveToNextDayButton).toBeDisabled();
   });
-  
+
+  test('TC-14.5.1: invalid date format in the URL shows the current day with an error message', async ({
+    page,
+  }) => {
+    // Arrange
+    await page.clock.setFixedTime(new Date('2031-03-15T12:00:00'));
+
+    // Act
+    await diaryPage.gotoDate(dateData.invalidFormatDate);
+
+    // Assert
+    await expect(diaryPage.errorMessage).toHaveText(
+      'Nieprawidłowa data. Wyświetlono dzień bieżący.',
+    );
+    await expect(diaryPage.diaryHeading).toHaveText('Dziennik: 2031-03-15');
+  });
+
+  test('TC-14.5.2: date out of range in the URL shows the current day with an error message', async ({
+    page,
+  }) => {
+    // Arrange
+    await page.clock.setFixedTime(new Date('2031-03-15T12:00:00'));
+
+    // Act
+    await diaryPage.gotoDate(dateData.belowRangeDate);
+
+    // Assert
+    await expect(diaryPage.errorMessage).toHaveText(
+      'Nieprawidłowa data. Wyświetlono dzień bieżący.',
+    );
+    await expect(diaryPage.diaryHeading).toHaveText('Dziennik: 2031-03-15');
+  });
 });

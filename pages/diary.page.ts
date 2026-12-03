@@ -48,7 +48,8 @@ export class DiaryPage {
   });
   selectedDateInput = this.page.getByRole('textbox', { name: 'Data' });
   diaryHeading = this.page.locator('h1');
-
+  errorMessage = this.page.getByRole('alert');
+  
   async selectProduct(productName: string): Promise<void> {
     await this.searchInput.fill(productName);
     await this.productList.filter({ hasText: productName }).first().click();
