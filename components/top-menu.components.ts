@@ -5,5 +5,6 @@ export class TopMenuComponents {
 
   diaryLink = this.page.getByRole('link', { name: 'Dziennik' });
   newProductLink = this.page.getByRole('link', { name: 'Nowy produkt' });
+  profileLink = this.page.getByRole('link', { name: 'Profil' });
   logoutButton = this.page.getByRole('button', { name: 'Wyloguj' });
 }

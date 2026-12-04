@@ -4,7 +4,6 @@ import { loginData } from '../test-data/login.data';
 import { DiaryPage } from '../pages/diary.page';
 import { NewProductPage } from '../pages/newProduct.page';
 import { NewProduct, productData } from '../test-data/product.data';
-import { dateData } from '../test-data/date.data';
 
 test.describe('Product tests', () => {
   let newProductPage: NewProductPage;

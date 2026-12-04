@@ -15,7 +15,9 @@ export const dateData = {
   TC_14_2_START: '2031-06-21',
   TC_14_3_BASE: '2031-06-28',
   TC_14_3_TARGET: '2031-06-29',
-  TC_15: '2031-07-10',
+  TC_15_1: '2031-07-10',
+  TC_15_2: '2031-07-20',
+  TC_15_3: '2031-07-30',
 
   // tests that never write (TC-16, TC-09.1, TC-09.4): safe to share
   emptyDay: '2031-08-10',

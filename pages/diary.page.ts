@@ -28,6 +28,7 @@ export class DiaryPage {
   dayTotalProtein = this.page.getByTestId('day-total-protein');
   dayTotalFat = this.page.getByTestId('day-total-fat');
   dayTotalCarbs = this.page.getByTestId('day-total-carbs');
+  dailyRemainingCalories = this.page.getByTestId('day-remaining-kcal');
   entryFormError = this.addEntryDialog.getByRole('alert');
   editEntryFormError = this.editEntryDialog.getByRole('alert');
   saveEditedProductWeightButton = this.page.getByRole('button', {
@@ -49,7 +50,7 @@ export class DiaryPage {
   selectedDateInput = this.page.getByRole('textbox', { name: 'Data' });
   diaryHeading = this.page.locator('h1');
   errorMessage = this.page.getByRole('alert');
-  
+
   async selectProduct(productName: string): Promise<void> {
     await this.searchInput.fill(productName);
     await this.productList.filter({ hasText: productName }).first().click();
