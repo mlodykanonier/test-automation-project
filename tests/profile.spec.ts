@@ -34,7 +34,7 @@ test.describe('Profile tests', () => {
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Assert
-    expect(await diaryPage.dailyRemainingCalories).toHaveText(
+    await expect(diaryPage.dailyRemainingCalories).toHaveText(
       'Pozostało: 1822 kcal',
     );
   });
@@ -53,7 +53,7 @@ test.describe('Profile tests', () => {
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Assert
-    expect(await diaryPage.dailyRemainingCalories).toHaveText(
+    await expect(diaryPage.dailyRemainingCalories).toHaveText(
       'Pozostało: 0 kcal',
     );
   });
@@ -72,7 +72,7 @@ test.describe('Profile tests', () => {
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Assert
-    expect(await diaryPage.dailyRemainingCalories).toHaveText(
+    await expect(diaryPage.dailyRemainingCalories).toHaveText(
       'Przekroczono o 78 kcal',
     );
   });
@@ -101,6 +101,6 @@ test.describe('Diary tests - observer account', () => {
 
     // Assert
     const diaryPage = new DiaryPage(page);
-    expect(await diaryPage.dailyRemainingCalories).not.toBeVisible();
+    await expect(diaryPage.dailyRemainingCalories).not.toBeVisible();
   });
 });
