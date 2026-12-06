@@ -221,7 +221,7 @@ test.describe('Diary tests', () => {
     await diaryPage.productInMealRow
       .getByRole('button', { name: 'Usuń wpis' })
       .click();
-    await diaryPage.cancelRemoveProductFromMeal();
+    await diaryPage.cancelRemovingProductFromMeal();
 
     // Assert
     await expect(diaryPage.removeEntryDialog).not.toBeVisible();
