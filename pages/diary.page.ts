@@ -92,11 +92,12 @@ export class DiaryPage {
     await this.editEntryDialog.waitFor({ state: 'hidden' });
   }
 
-  async cancelRemovingProductFromMeal(): Promise<void> {
+  async cancelEntryRemoval(): Promise<void> {
+    await this.removeEntryButton.click();
     await this.cancelRemoveEntryButton.click();
   }
 
-  async removeProductFromMeal(): Promise<void> {
+  async confirmEntryRemoval(): Promise<void> {
     await this.removeEntryButton.click();
     await this.confirmRemoveEntryButton.click();
     await this.removeEntryDialog.waitFor({ state: 'hidden' });

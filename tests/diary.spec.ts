@@ -60,7 +60,7 @@ test.describe('Diary tests', () => {
   });
 
   test('TC-07.2: successful product list clear', async ({ page }) => {
-    // Arrange: empty
+    // Arrange
     await diaryPage.searchInput.fill('banan');
     await expect(diaryPage.productList).toBeVisible();
 
@@ -218,10 +218,7 @@ test.describe('Diary tests', () => {
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
-    await diaryPage.productInMealRow
-      .getByRole('button', { name: 'Usuń wpis' })
-      .click();
-    await diaryPage.cancelRemovingProductFromMeal();
+    await diaryPage.cancelEntryRemoval();
 
     // Assert
     await expect(diaryPage.removeEntryDialog).not.toBeVisible();
@@ -239,10 +236,7 @@ test.describe('Diary tests', () => {
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
-    await diaryPage.productInMealRow
-      .getByRole('button', { name: 'Usuń wpis' })
-      .click();
-    await diaryPage.removeProductFromMeal();
+    await diaryPage.confirmEntryRemoval();
 
     // Assert
     await expect(diaryPage.removeEntryDialog).not.toBeVisible();
