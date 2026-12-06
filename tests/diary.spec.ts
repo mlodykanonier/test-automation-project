@@ -61,9 +61,10 @@ test.describe('Diary tests', () => {
 
   test('TC-07.2: successful product list clear', async ({ page }) => {
     // Arrange: empty
+    await diaryPage.searchInput.fill('banan');
+    await expect(diaryPage.productList).toBeVisible();
 
     // Act
-    await diaryPage.searchInput.fill('banan');
     await diaryPage.searchInput.clear();
 
     // Assert
