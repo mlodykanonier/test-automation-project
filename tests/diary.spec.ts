@@ -2,7 +2,6 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../pages/login.page';
 import { loginData } from '../test-data/login.data';
 import { DiaryPage } from '../pages/diary.page';
-import { NewProductPage } from '../pages/newProduct.page';
 import { dateData } from '../test-data/date.data';
 
 test.describe('Diary tests', () => {
@@ -82,10 +81,10 @@ test.describe('Diary tests', () => {
     await expect(
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).toBeVisible();
-    await expect(diaryPage.dailySummarySection).toContainText('178');
-    await expect(diaryPage.dayTotalProtein).toContainText('2.2');
-    await expect(diaryPage.dayTotalFat).toContainText('0.6');
-    await expect(diaryPage.dayTotalCarbs).toContainText('45.6');
+    await expect(diaryPage.dayTotalCalories).toHaveText('178');
+    await expect(diaryPage.dayTotalProtein).toHaveText('2.2');
+    await expect(diaryPage.dayTotalFat).toHaveText('0.6');
+    await expect(diaryPage.dayTotalCarbs).toHaveText('45.6');
   });
 
   test('TC-09.1: unsuccessful add of a product with weight below the minimum (0 g)', async ({
@@ -123,7 +122,7 @@ test.describe('Diary tests', () => {
     await expect(
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).toBeVisible();
-    await expect(diaryPage.dailySummarySection).toContainText('1');
+    await expect(diaryPage.dayTotalCalories).toHaveText('1');
   });
 
   test('TC-09.3: successful add of a product with the maximum weight (5000 g)', async ({
@@ -141,7 +140,7 @@ test.describe('Diary tests', () => {
     await expect(
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).toBeVisible();
-    await expect(diaryPage.dailySummarySection).toContainText('4450');
+    await expect(diaryPage.dayTotalCalories).toHaveText('4450');
   });
 
   test('TC-09.4: unsuccessful add of a product with weight above the maximum (5001 g)', async ({
@@ -180,7 +179,7 @@ test.describe('Diary tests', () => {
     // Assert
     await expect(diaryPage.editEntryFormError).not.toBeVisible();
     await expect(diaryPage.editEntryDialog).not.toBeVisible();
-    await expect(diaryPage.dailySummarySection).toContainText('134');
+    await expect(diaryPage.dayTotalCalories).toHaveText('134');
     await expect(
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).toContainText('150 g');
@@ -204,7 +203,7 @@ test.describe('Diary tests', () => {
       'Gramatura musi być większa od 0.',
     );
     await expect(diaryPage.editEntryDialog).toBeVisible();
-    await expect(diaryPage.dailySummarySection).toContainText('178');
+    await expect(diaryPage.dayTotalCalories).toHaveText('178');
     await expect(
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).toContainText('200 g');
@@ -225,7 +224,7 @@ test.describe('Diary tests', () => {
 
     // Assert
     await expect(diaryPage.removeEntryDialog).not.toBeVisible();
-    await expect(diaryPage.dailySummarySection).toContainText('178');
+    await expect(diaryPage.dayTotalCalories).toHaveText('178');
     await expect(
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).toContainText('200 g');
@@ -249,7 +248,7 @@ test.describe('Diary tests', () => {
     await expect(
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).not.toBeVisible();
-    await expect(diaryPage.dailySummarySection).toContainText('0');
+    await expect(diaryPage.dayTotalCalories).toHaveText('0');
   });
 
   test('TC-14.1: successful navigation to the next day with the next day button', async ({
@@ -266,7 +265,7 @@ test.describe('Diary tests', () => {
     await expect(
       diaryPage.breakfastMealSection.getByTestId('entry-row'),
     ).not.toBeVisible();
-    await expect(diaryPage.dailySummarySection).toContainText('0');
+    await expect(diaryPage.dayTotalCalories).toHaveText('0');
     await expect(diaryPage.diaryHeading).toHaveText(
       `Dziennik: ${dateData.TC_14_1_TARGET}`,
     );
