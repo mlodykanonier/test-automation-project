@@ -24,6 +24,10 @@ export class ProfilePage {
   });
   alertMessage = this.page.getByRole('alert');
 
+  goalsSavedMessage = this.page
+    .getByRole('alert')
+    .filter({ hasText: 'Cele zostały zapisane.' });
+
   async fillProfileGoals(
     kcal: string,
     protein: string,
@@ -44,5 +48,6 @@ export class ProfilePage {
   ): Promise<void> {
     await this.fillProfileGoals(kcal, protein, fat, carbs);
     await this.saveProfileGoalsButton.click();
+    await this.goalsSavedMessage.waitFor();
   }
 }
