@@ -390,4 +390,20 @@ test.describe('Diary tests', () => {
     );
     await expect(diaryPage.diaryHeading).toHaveText('Dziennik: 2031-03-15');
   });
+
+  test('TC-16: day summary shows zero totals for a day without entries', async ({
+    page,
+  }) => {
+    // Arrange: empty
+
+    // Act
+    await diaryPage.gotoDate(dateData.emptyDay);
+
+    // Assert
+    await expect(diaryPage.dayTotalProtein).toHaveText('0');
+    await expect(diaryPage.dayTotalFat).toHaveText('0');
+    await expect(diaryPage.dayTotalCarbs).toHaveText('0');
+    await expect(diaryPage.dayTotalCalories).toHaveText('0');
+    await expect(diaryPage.dayTotalCalories).toHaveText('0');
+  });
 });

@@ -28,6 +28,7 @@ export class DiaryPage {
   dayTotalProtein = this.page.getByTestId('day-total-protein');
   dayTotalFat = this.page.getByTestId('day-total-fat');
   dayTotalCarbs = this.page.getByTestId('day-total-carbs');
+  dayTotalCalories = this.page.getByTestId('day-total-kcal');
   dailyRemainingCalories = this.page.getByTestId('day-remaining-kcal');
   entryFormError = this.addEntryDialog.getByRole('alert');
   editEntryFormError = this.editEntryDialog.getByRole('alert');
