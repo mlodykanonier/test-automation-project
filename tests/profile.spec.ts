@@ -101,6 +101,7 @@ test.describe('Diary tests - observer account', () => {
 
     // Assert
     const diaryPage = new DiaryPage(page);
+    await expect(diaryPage.dayTotalCalories).toBeVisible();
     await expect(diaryPage.dailyRemainingCalories).not.toBeVisible();
   });
 });
