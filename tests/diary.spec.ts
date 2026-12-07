@@ -18,9 +18,7 @@ test.describe('Diary tests', () => {
     diaryPage = new DiaryPage(page);
   });
 
-  test('TC-06.1: successful product search with full query', async ({
-    page,
-  }) => {
+  test('TC-06.1: successful product search with full query', async ({}) => {
     // Arrange
     const fullSearchQuery = 'banan';
 
@@ -32,9 +30,7 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.productList).toContainText('89 kcal/100g');
   });
 
-  test('TC-06.2: successful product search with partial query', async ({
-    page,
-  }) => {
+  test('TC-06.2: successful product search with partial query', async ({}) => {
     // Arrange
     const partialSearchQuery = 'ban';
 
@@ -46,9 +42,7 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.productList).toContainText('89 kcal/100g');
   });
 
-  test('TC-07.1: unsuccessful product search with random query', async ({
-    page,
-  }) => {
+  test('TC-07.1: unsuccessful product search with random query', async ({}) => {
     // Arrange
     const randomSearchQuery = 'xyz123';
 
@@ -59,7 +53,7 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.emptyListMessage).toBeVisible();
   });
 
-  test('TC-07.2: successful product list clear', async ({ page }) => {
+  test('TC-07.2: successful product list clear', async ({}) => {
     // Arrange
     await diaryPage.searchInput.fill('banan');
     await expect(diaryPage.productList).toBeVisible();
@@ -71,7 +65,7 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.productList).not.toBeVisible();
   });
 
-  test('TC-08: successful add a product to the diary', async ({ page }) => {
+  test('TC-08: successful add a product to the diary', async ({}) => {
     // Arrange
     await diaryPage.gotoDate(dateData.TC_08);
 
@@ -88,9 +82,7 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.dayTotalCarbs).toHaveText('45.6');
   });
 
-  test('TC-09.1: unsuccessful add of a product with weight below the minimum (0 g)', async ({
-    page,
-  }) => {
+  test('TC-09.1: unsuccessful add of a product with weight below the minimum (0 g)', async ({}) => {
     // Arrange
     await diaryPage.gotoDate(dateData.TC_09_1);
     // Act
@@ -108,9 +100,7 @@ test.describe('Diary tests', () => {
     ).not.toBeVisible();
   });
 
-  test('TC-09.2: successful add of a product with the minimum weight (1 g)', async ({
-    page,
-  }) => {
+  test('TC-09.2: successful add of a product with the minimum weight (1 g)', async ({}) => {
     // Arrange
     await diaryPage.gotoDate(dateData.TC_09_2);
 
@@ -126,9 +116,7 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.dayTotalCalories).toHaveText('1');
   });
 
-  test('TC-09.3: successful add of a product with the maximum weight (5000 g)', async ({
-    page,
-  }) => {
+  test('TC-09.3: successful add of a product with the maximum weight (5000 g)', async ({}) => {
     // Arrange
     await diaryPage.gotoDate(dateData.TC_09_3);
 
@@ -144,9 +132,7 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.dayTotalCalories).toHaveText('4450');
   });
 
-  test('TC-09.4: unsuccessful add of a product with weight above the maximum (5001 g)', async ({
-    page,
-  }) => {
+  test('TC-09.4: unsuccessful add of a product with weight above the maximum (5001 g)', async ({}) => {
     // Arrange
     await diaryPage.gotoDate(dateData.TC_09_4);
     // Act
@@ -164,9 +150,7 @@ test.describe('Diary tests', () => {
     ).not.toBeVisible();
   });
 
-  test('TC-10.1: successful edit of an entry weight with a valid value', async ({
-    page,
-  }) => {
+  test('TC-10.1: successful edit of an entry weight with a valid value', async ({}) => {
     // Arrange
     await diaryPage.gotoDate(dateData.TC_10_1);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
@@ -186,9 +170,7 @@ test.describe('Diary tests', () => {
     ).toContainText('150 g');
   });
 
-  test('TC-10.2: unsuccessful edit of an entry weight with a value out of range', async ({
-    page,
-  }) => {
+  test('TC-10.2: unsuccessful edit of an entry weight with a value out of range', async ({}) => {
     // Arrange
     await diaryPage.gotoDate(dateData.TC_10_2);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
@@ -210,9 +192,7 @@ test.describe('Diary tests', () => {
     ).toContainText('200 g');
   });
 
-  test('TC-11.1: cancelling the deletion keeps the entry in the diary', async ({
-    page,
-  }) => {
+  test('TC-11.1: cancelling the deletion keeps the entry in the diary', async ({}) => {
     // Arrange
     await diaryPage.gotoDate(dateData.TC_11_1);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
@@ -228,9 +208,7 @@ test.describe('Diary tests', () => {
     ).toContainText('200 g');
   });
 
-  test('TC-11.2: confirming the deletion removes the entry from the diary', async ({
-    page,
-  }) => {
+  test('TC-11.2: confirming the deletion removes the entry from the diary', async ({}) => {
     // Arrange
     await diaryPage.gotoDate(dateData.TC_11_2);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
@@ -269,7 +247,7 @@ test.describe('Diary tests', () => {
     );
   });
 
-  test('TC-14.2: successful navigation to the previous day with the previous day buttonn', async ({
+  test('TC-14.2: successful navigation to the previous day with the previous day button', async ({
     page,
   }) => {
     // Arrange
@@ -329,9 +307,7 @@ test.describe('Diary tests', () => {
     ).toHaveCount(0);
   });
 
-  test('TC-14.4.1: previous day button is disabled on the minimum date (2000-01-01)', async ({
-    page,
-  }) => {
+  test('TC-14.4.1: previous day button is disabled on the minimum date (2000-01-01)', async ({}) => {
     // Arrange
 
     // Act
@@ -341,9 +317,7 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.moveToPreviousDayButton).toBeDisabled();
   });
 
-  test('TC-14.4.2: next day button is disabled on the maximum date (2100-12-31)', async ({
-    page,
-  }) => {
+  test('TC-14.4.2: next day button is disabled on the maximum date (2100-12-31)', async ({}) => {
     // Arrange
 
     // Act
@@ -385,9 +359,7 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.diaryHeading).toHaveText('Dziennik: 2031-03-15');
   });
 
-  test('TC-16: day summary shows zero totals for a day without entries', async ({
-    page,
-  }) => {
+  test('TC-16: day summary shows zero totals for a day without entries', async ({}) => {
     // Arrange: empty
 
     // Act
@@ -397,7 +369,6 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.dayTotalProtein).toHaveText('0');
     await expect(diaryPage.dayTotalFat).toHaveText('0');
     await expect(diaryPage.dayTotalCarbs).toHaveText('0');
-    await expect(diaryPage.dayTotalCalories).toHaveText('0');
     await expect(diaryPage.dayTotalCalories).toHaveText('0');
   });
 });

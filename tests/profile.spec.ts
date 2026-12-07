@@ -79,7 +79,6 @@ test.describe('Profile tests', () => {
 });
 
 test.describe('Diary tests - observer account', () => {
-  let profilePage: ProfilePage;
   test.beforeEach(async ({ page }) => {
     // ...login as the observer
     const validEmail = loginData.observerEmail;
@@ -88,8 +87,6 @@ test.describe('Diary tests - observer account', () => {
     await page.goto('/');
     const loginPage = new LoginPage(page);
     await loginPage.login(validEmail, validPassword);
-
-    profilePage = new ProfilePage(page);
   });
 
   test('TC-15.4: day summary hides the remaining calories when no goal is set', async ({

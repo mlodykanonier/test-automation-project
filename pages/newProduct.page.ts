@@ -30,15 +30,15 @@ export class NewProductPage {
   addNewProductMessage = this.page.getByRole('alert');
 
   async fillNewProductForm(product: NewProduct): Promise<void> {
-  await this.newProductNameInput.fill(product.name);
-  await this.newProductCaloriesInput.fill(product.kcal);
-  await this.newProductProteinInput.fill(product.protein);
-  await this.newProductFatInput.fill(product.fat);
-  await this.newProductCarbsInput.fill(product.carbs);
-}
+    await this.newProductNameInput.fill(product.name);
+    await this.newProductCaloriesInput.fill(product.kcal);
+    await this.newProductProteinInput.fill(product.protein);
+    await this.newProductFatInput.fill(product.fat);
+    await this.newProductCarbsInput.fill(product.carbs);
+  }
 
-async submitNewProductForm(product: NewProduct): Promise<void> {
-  await this.fillNewProductForm(product);
-  await this.addNewProductSubmitButton.click();
-}
+  async submitNewProductForm(product: NewProduct): Promise<void> {
+    await this.fillNewProductForm(product);
+    await this.addNewProductSubmitButton.click();
+  }
 }

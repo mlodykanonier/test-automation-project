@@ -106,7 +106,7 @@ test.describe('Product tests', () => {
     }
   });
 
-  test('TC-13.1: custom product is not visible to another user', async ({
+  test('TC-13.1: unsuccessful add of a custom product with an empty name', async ({
     page,
   }) => {
     // Arrange
