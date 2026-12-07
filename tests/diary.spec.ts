@@ -73,9 +73,7 @@ test.describe('Diary tests', () => {
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Assert
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toBeVisible();
+    await expect(diaryPage.breakfastSection.entries).toBeVisible();
     await expect(diaryPage.dayTotalCalories).toHaveText('178');
     await expect(diaryPage.dayTotalProtein).toHaveText('2.2');
     await expect(diaryPage.dayTotalFat).toHaveText('0.6');
@@ -95,9 +93,7 @@ test.describe('Diary tests', () => {
       'Gramatura musi być większa od 0.',
     );
     await expect(diaryPage.addEntryDialog).toBeVisible();
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).not.toBeVisible();
+    await expect(diaryPage.breakfastSection.entries).not.toBeVisible();
   });
 
   test('TC-09.2: successful add of a product with the minimum weight (1 g)', async ({}) => {
@@ -110,9 +106,7 @@ test.describe('Diary tests', () => {
     // Assert
     await expect(diaryPage.entryFormError).not.toBeVisible();
     await expect(diaryPage.addEntryDialog).not.toBeVisible();
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toBeVisible();
+    await expect(diaryPage.breakfastSection.entries).toBeVisible();
     await expect(diaryPage.dayTotalCalories).toHaveText('1');
   });
 
@@ -126,9 +120,7 @@ test.describe('Diary tests', () => {
     // Assert
     await expect(diaryPage.entryFormError).not.toBeVisible();
     await expect(diaryPage.addEntryDialog).not.toBeVisible();
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toBeVisible();
+    await expect(diaryPage.breakfastSection.entries).toBeVisible();
     await expect(diaryPage.dayTotalCalories).toHaveText('4450');
   });
 
@@ -145,9 +137,7 @@ test.describe('Diary tests', () => {
       'Gramatura nie może przekraczać 5000 g.',
     );
     await expect(diaryPage.addEntryDialog).toBeVisible();
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).not.toBeVisible();
+    await expect(diaryPage.breakfastSection.entries).not.toBeVisible();
   });
 
   test('TC-10.1: successful edit of an entry weight with a valid value', async ({}) => {
@@ -165,9 +155,7 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.editEntryFormError).not.toBeVisible();
     await expect(diaryPage.editEntryDialog).not.toBeVisible();
     await expect(diaryPage.dayTotalCalories).toHaveText('134');
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toContainText('150 g');
+    await expect(diaryPage.breakfastSection.entries).toContainText('150 g');
   });
 
   test('TC-10.2: unsuccessful edit of an entry weight with a value out of range', async ({}) => {
@@ -187,9 +175,7 @@ test.describe('Diary tests', () => {
     );
     await expect(diaryPage.editEntryDialog).toBeVisible();
     await expect(diaryPage.dayTotalCalories).toHaveText('178');
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toContainText('200 g');
+    await expect(diaryPage.breakfastSection.entries).toContainText('200 g');
   });
 
   test('TC-11.1: cancelling the deletion keeps the entry in the diary', async ({}) => {
@@ -203,9 +189,7 @@ test.describe('Diary tests', () => {
     // Assert
     await expect(diaryPage.removeEntryDialog).not.toBeVisible();
     await expect(diaryPage.dayTotalCalories).toHaveText('178');
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toContainText('200 g');
+    await expect(diaryPage.breakfastSection.entries).toContainText('200 g');
   });
 
   test('TC-11.2: confirming the deletion removes the entry from the diary', async ({}) => {
@@ -218,9 +202,7 @@ test.describe('Diary tests', () => {
 
     // Assert
     await expect(diaryPage.removeEntryDialog).not.toBeVisible();
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).not.toBeVisible();
+    await expect(diaryPage.breakfastSection.entries).not.toBeVisible();
     await expect(diaryPage.dayTotalCalories).toHaveText('0');
   });
 
@@ -235,9 +217,7 @@ test.describe('Diary tests', () => {
     await diaryPage.moveToNextDayButton.click();
 
     // Assert
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).not.toBeVisible();
+    await expect(diaryPage.breakfastSection.entries).not.toBeVisible();
     await expect(diaryPage.dayTotalCalories).toHaveText('0');
     await expect(diaryPage.diaryHeading).toHaveText(
       `Dziennik: ${dateData.TC_14_1_TARGET}`,
@@ -257,9 +237,7 @@ test.describe('Diary tests', () => {
     await expect(page).toHaveURL(
       new RegExp(`/diary\\?date=${dateData.TC_14_2_START}$`),
     );
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toHaveCount(0);
+    await expect(diaryPage.breakfastSection.entries).toHaveCount(0);
 
     // Act
     await diaryPage.moveToPreviousDayButton.click();
@@ -271,15 +249,9 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.diaryHeading).toHaveText(
       `Dziennik: ${dateData.TC_14_2_BASE}`,
     );
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toHaveCount(1);
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toContainText('Banan');
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toContainText('200 g');
+    await expect(diaryPage.breakfastSection.entries).toHaveCount(1);
+    await expect(diaryPage.breakfastSection.entries).toContainText('Banan');
+    await expect(diaryPage.breakfastSection.entries).toContainText('200 g');
   });
 
   test('TC-14.3: successful navigation to a selected day with the date picker', async ({
@@ -288,9 +260,7 @@ test.describe('Diary tests', () => {
     // Arrange
     await diaryPage.gotoDate(dateData.TC_14_3_BASE);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toHaveCount(1);
+    await expect(diaryPage.breakfastSection.entries).toHaveCount(1);
 
     // Act
     await diaryPage.selectedDateInput.fill(dateData.TC_14_3_TARGET);
@@ -302,9 +272,7 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.diaryHeading).toHaveText(
       `Dziennik: ${dateData.TC_14_3_TARGET}`,
     );
-    await expect(
-      diaryPage.breakfastMealSection.getByTestId('entry-row'),
-    ).toHaveCount(0);
+    await expect(diaryPage.breakfastSection.entries).toHaveCount(0);
   });
 
   test('TC-14.4.1: previous day button is disabled on the minimum date (2000-01-01)', async ({}) => {

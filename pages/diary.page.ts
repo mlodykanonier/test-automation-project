@@ -1,9 +1,11 @@
 import { type Locator, type Page } from '@playwright/test';
 import { TopMenuComponents } from '../components/top-menu.components';
+import { MealSectionComponents } from '../components/meal-section.components';
 
 export class DiaryPage {
   readonly page: Page;
   readonly topMenu: TopMenuComponents;
+  readonly breakfastSection: MealSectionComponents;
   readonly searchInput: Locator;
   readonly productList: Locator;
   readonly emptyListMessage: Locator;
@@ -14,10 +16,6 @@ export class DiaryPage {
   readonly removeEntryDialog: Locator;
   readonly addProductButton: Locator;
   readonly productInMealRow: Locator;
-  readonly breakfastMealSection: Locator;
-  readonly lunchMealSection: Locator;
-  readonly dinnerMealSection: Locator;
-  readonly snackMealSection: Locator;
   readonly dailySummarySection: Locator;
   readonly dayTotalProtein: Locator;
   readonly dayTotalFat: Locator;
@@ -39,7 +37,9 @@ export class DiaryPage {
   constructor(page: Page) {
     this.page = page;
     this.topMenu = new TopMenuComponents(page);
-
+    this.breakfastSection = new MealSectionComponents(
+      page.getByTestId('meal-breakfast'),
+    );
     this.searchInput = page.getByRole('searchbox', { name: 'Szukaj produktu' });
     this.productList = page.getByTestId('product-item');
     this.emptyListMessage = page.getByText('Brak wyników');
@@ -52,10 +52,6 @@ export class DiaryPage {
     });
     this.addProductButton = page.getByRole('button', { name: 'Dodaj' });
     this.productInMealRow = page.getByTestId('entry-row');
-    this.breakfastMealSection = page.getByTestId('meal-breakfast');
-    this.lunchMealSection = page.getByTestId('meal-lunch');
-    this.dinnerMealSection = page.getByTestId('meal-dinner');
-    this.snackMealSection = page.getByTestId('meal-snack');
     this.dailySummarySection = page.getByRole('region', {
       name: 'Podsumowanie dnia',
     });
@@ -70,10 +66,9 @@ export class DiaryPage {
       name: 'Zapisz',
     });
     this.removeEntryButton = page.getByRole('button', { name: 'Usuń wpis' });
-    this.confirmRemoveEntryButton = this.removeEntryDialog.getByRole(
-      'button',
-      { name: 'Usuń' },
-    );
+    this.confirmRemoveEntryButton = this.removeEntryDialog.getByRole('button', {
+      name: 'Usuń',
+    });
     this.cancelRemoveEntryButton = this.removeEntryDialog.getByRole('button', {
       name: 'Anuluj',
     });
