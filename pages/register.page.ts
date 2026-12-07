@@ -1,23 +1,40 @@
-import { Page } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 
 export class RegisterPage {
-  constructor(private page: Page) {}
+  readonly page: Page;
+  readonly emailInput: Locator;
+  readonly passwordInput: Locator;
+  readonly confirmPasswordInput: Locator;
+  readonly registerButton: Locator;
+  readonly emailAlreadyExistsError: Locator;
+  readonly incorrectCharacterLengthError: Locator;
+  readonly mismatchedPasswordsError: Locator;
+  readonly registerPageHeader: Locator;
 
-  emailInput = this.page.getByRole('textbox', { name: 'Adres e-mail' });
-  passwordInput = this.page.getByRole('textbox', {
-    name: 'Hasło',
-    exact: true,
-  });
-  confirmPasswordInput = this.page.getByRole('textbox', {
-    name: 'Powtórz hasło',
-  });
-  registerButton = this.page.getByRole('button', { name: 'Zarejestruj się' });
-  emailAlreadyExistsError = this.page.getByText('Podany adres e-mail jest już');
-  incorrectCharacterLengthError = this.page.getByText(
-    'Hasło musi mieć od 8 do 128',
-  );
-  mismatchedPasswordsError = this.page.getByText('Hasła nie są zgodne');
-  registerPageHeader = this.page.getByRole('heading', { name: 'Rejestracja' });
+  constructor(page: Page) {
+    this.page = page;
+
+    this.emailInput = page.getByRole('textbox', { name: 'Adres e-mail' });
+    this.passwordInput = page.getByRole('textbox', {
+      name: 'Hasło',
+      exact: true,
+    });
+    this.confirmPasswordInput = page.getByRole('textbox', {
+      name: 'Powtórz hasło',
+    });
+    this.registerButton = page.getByRole('button', { name: 'Zarejestruj się' });
+    this.emailAlreadyExistsError = page.getByText(
+      'Podany adres e-mail jest już',
+    );
+    this.incorrectCharacterLengthError = page.getByText(
+      'Hasło musi mieć od 8 do 128',
+    );
+    this.mismatchedPasswordsError = page.getByText('Hasła nie są zgodne');
+    this.registerPageHeader = page.getByRole('heading', {
+      name: 'Rejestracja',
+    });
+  }
+
   async submitRegistration(
     email: string,
     password: string,

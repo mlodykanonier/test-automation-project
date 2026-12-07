@@ -1,12 +1,20 @@
-import { Page } from '@playwright/test';
+import { type Locator, type Page } from '@playwright/test';
 
 export class LoginPage {
-  constructor(private page: Page) {}
+  readonly page: Page;
+  readonly emailInput: Locator;
+  readonly passwordInput: Locator;
+  readonly loginButton: Locator;
+  readonly loginPageHeader: Locator;
 
-  emailInput = this.page.getByRole('textbox', { name: 'Email' });
-  passwordInput = this.page.getByRole('textbox', { name: 'Hasło' });
-  loginButton = this.page.getByRole('button', { name: 'Zaloguj się' });
-  loginPageHeader = this.page.getByRole('heading', { name: 'Logowanie' });
+  constructor(page: Page) {
+    this.page = page;
+
+    this.emailInput = page.getByRole('textbox', { name: 'Email' });
+    this.passwordInput = page.getByRole('textbox', { name: 'Hasło' });
+    this.loginButton = page.getByRole('button', { name: 'Zaloguj się' });
+    this.loginPageHeader = page.getByRole('heading', { name: 'Logowanie' });
+  }
 
   // happy path only: waits until the user lands on the diary
   async login(email: string, password: string): Promise<void> {
