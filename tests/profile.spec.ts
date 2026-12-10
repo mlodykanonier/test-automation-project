@@ -26,9 +26,14 @@ test.describe('Profile tests', () => {
     // Arrange
     const diaryPage = new DiaryPage(page);
     await diaryPage.topMenu.profileLink.click();
-    await profilePage.saveProfileGoals('2000', '100', '70', '250');
+    await profilePage.saveProfileGoals({
+      kcal: '2000',
+      protein: '100',
+      fat: '70',
+      carbs: '250',
+    });
 
-    await diaryPage.gotoDate(dateData.TC_15_1);
+    await diaryPage.openDiaryForDate(dateData.TC_15_1);
 
     // Act
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
@@ -45,9 +50,14 @@ test.describe('Profile tests', () => {
     // Arrange
     const diaryPage = new DiaryPage(page);
     await diaryPage.topMenu.profileLink.click();
-    await profilePage.saveProfileGoals('178', '10', '7', '25');
+    await profilePage.saveProfileGoals({
+      kcal: '178',
+      protein: '10',
+      fat: '7',
+      carbs: '25',
+    });
 
-    await diaryPage.gotoDate(dateData.TC_15_2);
+    await diaryPage.openDiaryForDate(dateData.TC_15_2);
 
     // Act
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
@@ -64,9 +74,14 @@ test.describe('Profile tests', () => {
     // Arrange
     const diaryPage = new DiaryPage(page);
     await diaryPage.topMenu.profileLink.click();
-    await profilePage.saveProfileGoals('100', '10', '7', '7');
+    await profilePage.saveProfileGoals({
+      kcal: '100',
+      protein: '10',
+      fat: '7',
+      carbs: '7',
+    });
 
-    await diaryPage.gotoDate(dateData.TC_15_3);
+    await diaryPage.openDiaryForDate(dateData.TC_15_3);
 
     // Act
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');

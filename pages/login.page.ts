@@ -6,6 +6,7 @@ export class LoginPage {
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly loginPageHeader: Locator;
+  readonly loginErrorMessage: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -14,6 +15,9 @@ export class LoginPage {
     this.passwordInput = page.getByRole('textbox', { name: 'Hasło' });
     this.loginButton = page.getByRole('button', { name: 'Zaloguj się' });
     this.loginPageHeader = page.getByRole('heading', { name: 'Logowanie' });
+    this.loginErrorMessage = page.getByRole('alert').filter({
+      hasText: 'Nieprawidłowe dane logowania.',
+    });
   }
 
   // happy path only: waits until the user lands on the diary

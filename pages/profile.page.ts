@@ -1,5 +1,6 @@
 import { type Locator, type Page } from '@playwright/test';
 import { TopMenuComponents } from '../components/top-menu.components';
+import { ProfileGoals } from '../test-data/profile.data';
 
 export class ProfilePage {
   readonly page: Page;
@@ -39,26 +40,21 @@ export class ProfilePage {
       .filter({ hasText: 'Cele zostały zapisane.' });
   }
 
-  async fillProfileGoals(
-    kcal: string,
-    protein: string,
-    fat: string,
-    carbs: string,
-  ): Promise<void> {
-    await this.profileKcalInput.fill(kcal);
-    await this.profileProteinInput.fill(protein);
-    await this.profileFatInput.fill(fat);
-    await this.profileCarbsInput.fill(carbs);
+  async fillProfileGoals(goals: ProfileGoals): Promise<void> {
+    await this.profileKcalInput.fill(goals.kcal);
+    await this.profileProteinInput.fill(goals.protein);
+    await this.profileFatInput.fill(goals.fat);
+    await this.profileCarbsInput.fill(goals.carbs);
   }
 
-  async saveProfileGoals(
-    kcal: string,
-    protein: string,
-    fat: string,
-    carbs: string,
-  ): Promise<void> {
-    await this.fillProfileGoals(kcal, protein, fat, carbs);
+  async submitProfileGoals(goals: ProfileGoals): Promise<void> {
+    await this.fillProfileGoals(goals);
     await this.saveProfileGoalsButton.click();
+  }
+
+  // happy path only: waits for the save confirmation
+  async saveProfileGoals(goals: ProfileGoals): Promise<void> {
+    await this.submitProfileGoals(goals);
     await this.goalsSavedMessage.waitFor();
   }
 }

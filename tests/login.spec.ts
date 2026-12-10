@@ -37,7 +37,7 @@ test.describe('Login tests', () => {
     await loginPage.submitLogin(validEmail, wrongPassword);
 
     // Assert
-    await expect(page.getByText('Nieprawidłowe dane logowania.')).toBeVisible();
+    await expect(loginPage.loginErrorMessage).toBeVisible();
     await expect(page).toHaveURL(/\/login$/);
   });
 
@@ -52,7 +52,7 @@ test.describe('Login tests', () => {
     await loginPage.submitLogin(unregisteredEmail, validPassword);
 
     // Assert
-    await expect(page.getByText('Nieprawidłowe dane logowania.')).toBeVisible();
+    await expect(loginPage.loginErrorMessage).toBeVisible();
     await expect(page).toHaveURL(/\/login$/);
   });
 

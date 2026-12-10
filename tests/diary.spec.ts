@@ -67,7 +67,7 @@ test.describe('Diary tests', () => {
 
   test('TC-08: successful add a product to the diary', async ({}) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_08);
+    await diaryPage.openDiaryForDate(dateData.TC_08);
 
     // Act
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
@@ -82,7 +82,7 @@ test.describe('Diary tests', () => {
 
   test('TC-09.1: unsuccessful add of a product with weight below the minimum (0 g)', async ({}) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_1);
+    await diaryPage.openDiaryForDate(dateData.TC_09_1);
     // Act
     await diaryPage.selectProduct('banan');
     await diaryPage.fillEntryForm('breakfast', '0');
@@ -98,7 +98,7 @@ test.describe('Diary tests', () => {
 
   test('TC-09.2: successful add of a product with the minimum weight (1 g)', async ({}) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_2);
+    await diaryPage.openDiaryForDate(dateData.TC_09_2);
 
     // Act
     await diaryPage.addProductToMeal('banan', 'breakfast', '1');
@@ -112,7 +112,7 @@ test.describe('Diary tests', () => {
 
   test('TC-09.3: successful add of a product with the maximum weight (5000 g)', async ({}) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_3);
+    await diaryPage.openDiaryForDate(dateData.TC_09_3);
 
     // Act
     await diaryPage.addProductToMeal('banan', 'breakfast', '5000');
@@ -126,7 +126,7 @@ test.describe('Diary tests', () => {
 
   test('TC-09.4: unsuccessful add of a product with weight above the maximum (5001 g)', async ({}) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_09_4);
+    await diaryPage.openDiaryForDate(dateData.TC_09_4);
     // Act
     await diaryPage.selectProduct('banan');
     await diaryPage.fillEntryForm('breakfast', '5001');
@@ -142,13 +142,11 @@ test.describe('Diary tests', () => {
 
   test('TC-10.1: successful edit of an entry weight with a valid value', async ({}) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_10_1);
+    await diaryPage.openDiaryForDate(dateData.TC_10_1);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
-    await diaryPage.productInMealRow
-      .getByRole('button', { name: 'Edytuj' })
-      .click();
+    await diaryPage.openEditEntryDialog();
     await diaryPage.editProductWeight('150');
 
     // Assert
@@ -160,14 +158,12 @@ test.describe('Diary tests', () => {
 
   test('TC-10.2: unsuccessful edit of an entry weight with a value out of range', async ({}) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_10_2);
+    await diaryPage.openDiaryForDate(dateData.TC_10_2);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
-    await diaryPage.productInMealRow
-      .getByRole('button', { name: 'Edytuj' })
-      .click();
-    await diaryPage.fillEditProductWeightForm('0');
+    await diaryPage.openEditEntryDialog();
+    await diaryPage.submitEditProductWeightForm('0');
 
     // Assert
     await expect(diaryPage.editEntryFormError).toHaveText(
@@ -180,7 +176,7 @@ test.describe('Diary tests', () => {
 
   test('TC-11.1: cancelling the deletion keeps the entry in the diary', async ({}) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_11_1);
+    await diaryPage.openDiaryForDate(dateData.TC_11_1);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
@@ -194,7 +190,7 @@ test.describe('Diary tests', () => {
 
   test('TC-11.2: confirming the deletion removes the entry from the diary', async ({}) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_11_2);
+    await diaryPage.openDiaryForDate(dateData.TC_11_2);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
@@ -210,7 +206,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_14_1_BASE);
+    await diaryPage.openDiaryForDate(dateData.TC_14_1_BASE);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
 
     // Act
@@ -231,9 +227,9 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_14_2_BASE);
+    await diaryPage.openDiaryForDate(dateData.TC_14_2_BASE);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
-    await diaryPage.gotoDate(dateData.TC_14_2_START);
+    await diaryPage.openDiaryForDate(dateData.TC_14_2_START);
     await expect(page).toHaveURL(
       new RegExp(`/diary\\?date=${dateData.TC_14_2_START}$`),
     );
@@ -258,7 +254,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await diaryPage.gotoDate(dateData.TC_14_3_BASE);
+    await diaryPage.openDiaryForDate(dateData.TC_14_3_BASE);
     await diaryPage.addProductToMeal('banan', 'breakfast', '200');
     await expect(diaryPage.breakfastSection.entries).toHaveCount(1);
 
@@ -279,7 +275,7 @@ test.describe('Diary tests', () => {
     // Arrange
 
     // Act
-    await diaryPage.gotoDate(dateData.minDate);
+    await diaryPage.openDiaryForDate(dateData.minDate);
 
     // Assert
     await expect(diaryPage.moveToPreviousDayButton).toBeDisabled();
@@ -289,7 +285,7 @@ test.describe('Diary tests', () => {
     // Arrange
 
     // Act
-    await diaryPage.gotoDate(dateData.maxDate);
+    await diaryPage.openDiaryForDate(dateData.maxDate);
 
     // Assert
     await expect(diaryPage.moveToNextDayButton).toBeDisabled();
@@ -302,10 +298,10 @@ test.describe('Diary tests', () => {
     await page.clock.setFixedTime(new Date('2031-03-15T12:00:00'));
 
     // Act
-    await diaryPage.gotoDate(dateData.invalidFormatDate);
+    await diaryPage.openDiaryForDate(dateData.invalidFormatDate);
 
     // Assert
-    await expect(diaryPage.errorMessage).toHaveText(
+    await expect(diaryPage.dateErrorMessage).toHaveText(
       'Nieprawidłowa data. Wyświetlono dzień bieżący.',
     );
     await expect(diaryPage.diaryHeading).toHaveText('Dziennik: 2031-03-15');
@@ -318,10 +314,10 @@ test.describe('Diary tests', () => {
     await page.clock.setFixedTime(new Date('2031-03-15T12:00:00'));
 
     // Act
-    await diaryPage.gotoDate(dateData.belowRangeDate);
+    await diaryPage.openDiaryForDate(dateData.belowRangeDate);
 
     // Assert
-    await expect(diaryPage.errorMessage).toHaveText(
+    await expect(diaryPage.dateErrorMessage).toHaveText(
       'Nieprawidłowa data. Wyświetlono dzień bieżący.',
     );
     await expect(diaryPage.diaryHeading).toHaveText('Dziennik: 2031-03-15');
@@ -331,7 +327,7 @@ test.describe('Diary tests', () => {
     // Arrange: empty
 
     // Act
-    await diaryPage.gotoDate(dateData.emptyDay);
+    await diaryPage.openDiaryForDate(dateData.emptyDay);
 
     // Assert
     await expect(diaryPage.dayTotalProtein).toHaveText('0');

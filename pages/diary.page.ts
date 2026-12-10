@@ -2,6 +2,8 @@ import { type Locator, type Page } from '@playwright/test';
 import { TopMenuComponents } from '../components/top-menu.components';
 import { MealSectionComponents } from '../components/meal-section.components';
 
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
+
 export class DiaryPage {
   readonly page: Page;
   readonly topMenu: TopMenuComponents;
@@ -15,7 +17,6 @@ export class DiaryPage {
   readonly editEntryDialog: Locator;
   readonly removeEntryDialog: Locator;
   readonly addProductButton: Locator;
-  readonly productInMealRow: Locator;
   readonly dailySummarySection: Locator;
   readonly dayTotalProtein: Locator;
   readonly dayTotalFat: Locator;
@@ -32,7 +33,7 @@ export class DiaryPage {
   readonly moveToNextDayButton: Locator;
   readonly selectedDateInput: Locator;
   readonly diaryHeading: Locator;
-  readonly errorMessage: Locator;
+  readonly dateErrorMessage: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -44,14 +45,16 @@ export class DiaryPage {
     this.productList = page.getByTestId('product-item');
     this.emptyListMessage = page.getByText('Brak wyników');
     this.mealSelectList = page.getByLabel('Posiłek');
-    this.productWeightInput = page.locator('#grams');
+    this.productWeightInput = page.getByLabel('Gramatura (g)');
     this.addEntryDialog = page.getByRole('dialog', { name: 'Dodaj wpis' });
     this.editEntryDialog = page.getByRole('dialog', { name: 'Edytuj wpis' });
     this.removeEntryDialog = page.getByRole('dialog', {
       name: 'Potwierdź usunięcie',
     });
-    this.addProductButton = page.getByRole('button', { name: 'Dodaj' });
-    this.productInMealRow = page.getByTestId('entry-row');
+    this.addProductButton = this.addEntryDialog.getByRole('button', {
+      name: 'Dodaj',
+      exact: true,
+    });
     this.dailySummarySection = page.getByRole('region', {
       name: 'Podsumowanie dnia',
     });
@@ -62,10 +65,16 @@ export class DiaryPage {
     this.dailyRemainingCalories = page.getByTestId('day-remaining-kcal');
     this.entryFormError = this.addEntryDialog.getByRole('alert');
     this.editEntryFormError = this.editEntryDialog.getByRole('alert');
-    this.saveEditedProductWeightButton = page.getByRole('button', {
-      name: 'Zapisz',
+    this.saveEditedProductWeightButton = this.editEntryDialog.getByRole(
+      'button',
+      {
+        name: 'Zapisz',
+        exact: true,
+      },
+    );
+    this.removeEntryButton = this.breakfastSection.entries.getByRole('button', {
+      name: 'Usuń wpis',
     });
-    this.removeEntryButton = page.getByRole('button', { name: 'Usuń wpis' });
     this.confirmRemoveEntryButton = this.removeEntryDialog.getByRole('button', {
       name: 'Usuń',
     });
@@ -79,8 +88,10 @@ export class DiaryPage {
       name: 'Następny dzień →',
     });
     this.selectedDateInput = page.getByRole('textbox', { name: 'Data' });
-    this.diaryHeading = page.locator('h1');
-    this.errorMessage = page.getByRole('alert');
+    this.diaryHeading = page.getByRole('heading', { level: 1 });
+    this.dateErrorMessage = page.getByRole('alert').filter({
+      hasText: 'Nieprawidłowa data. Wyświetlono dzień bieżący.',
+    });
   }
 
   async selectProduct(productName: string): Promise<void> {
@@ -88,7 +99,7 @@ export class DiaryPage {
     await this.productList.filter({ hasText: productName }).first().click();
   }
 
-  async fillEntryForm(mealType: string, weight: string): Promise<void> {
+  async fillEntryForm(mealType: MealType, weight: string): Promise<void> {
     await this.mealSelectList.selectOption(mealType);
     await this.productWeightInput.fill(weight);
   }
@@ -100,7 +111,7 @@ export class DiaryPage {
   // happy path only: waits until the dialog closes
   async addProductToMeal(
     productName: string,
-    mealType: string,
+    mealType: MealType,
     weight: string,
   ): Promise<void> {
     await this.selectProduct(productName);
@@ -109,17 +120,18 @@ export class DiaryPage {
     await this.addEntryDialog.waitFor({ state: 'hidden' });
   }
 
-  async gotoDate(date: string): Promise<void> {
+  async openDiaryForDate(date: string): Promise<void> {
     await this.page.goto(`/diary?date=${date}`);
+    await this.breakfastSection.root.waitFor();
   }
 
-  async fillEditProductWeightForm(newWeight: string): Promise<void> {
+  async submitEditProductWeightForm(newWeight: string): Promise<void> {
     await this.productWeightInput.fill(newWeight);
     await this.saveEditedProductWeightButton.click();
   }
 
   async editProductWeight(newWeight: string): Promise<void> {
-    await this.fillEditProductWeightForm(newWeight);
+    await this.submitEditProductWeightForm(newWeight);
     await this.editEntryDialog.waitFor({ state: 'hidden' });
   }
 
@@ -132,5 +144,11 @@ export class DiaryPage {
     await this.removeEntryButton.click();
     await this.confirmRemoveEntryButton.click();
     await this.removeEntryDialog.waitFor({ state: 'hidden' });
+  }
+
+  async openEditEntryDialog(): Promise<void> {
+    await this.breakfastSection.entries
+      .getByRole('button', { name: 'Edytuj wpis' })
+      .click();
   }
 }
