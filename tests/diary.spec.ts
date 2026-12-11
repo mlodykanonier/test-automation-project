@@ -295,7 +295,7 @@ test.describe('Diary tests', () => {
     page,
   }) => {
     // Arrange
-    await page.clock.setFixedTime(new Date('2031-03-15T12:00:00'));
+    await page.clock.setFixedTime(new Date(`${dateData.fixedToday}T12:00:00`));
 
     // Act
     await diaryPage.openDiaryForDate(dateData.invalidFormatDate);
@@ -304,14 +304,16 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.dateErrorMessage).toHaveText(
       'Nieprawidłowa data. Wyświetlono dzień bieżący.',
     );
-    await expect(diaryPage.diaryHeading).toHaveText('Dziennik: 2031-03-15');
+    await expect(diaryPage.diaryHeading).toHaveText(
+      `Dziennik: ${dateData.fixedToday}`,
+    );
   });
 
   test('TC-14.5.2: date out of range in the URL shows the current day with an error message', async ({
     page,
   }) => {
     // Arrange
-    await page.clock.setFixedTime(new Date('2031-03-15T12:00:00'));
+    await page.clock.setFixedTime(new Date(`${dateData.fixedToday}T12:00:00`));
 
     // Act
     await diaryPage.openDiaryForDate(dateData.belowRangeDate);
@@ -320,7 +322,9 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.dateErrorMessage).toHaveText(
       'Nieprawidłowa data. Wyświetlono dzień bieżący.',
     );
-    await expect(diaryPage.diaryHeading).toHaveText('Dziennik: 2031-03-15');
+    await expect(diaryPage.diaryHeading).toHaveText(
+      `Dziennik: ${dateData.fixedToday}`,
+    );
   });
 
   test('TC-16: day summary shows zero totals for a day without entries', async ({}) => {

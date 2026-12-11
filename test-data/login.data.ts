@@ -10,5 +10,5 @@ export const loginData = {
   maxPassword: 'Ab1!'.repeat(PASSWORD_MAX_LENGTH / 4),
   tooLongPassword: 'Ab1!'.repeat(PASSWORD_MAX_LENGTH / 4) + 'Z',
   uniqueEmail: (): string =>
-    `tester-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@nutrilog.test`,
-};
+    `new-user-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@nutrilog.test`,
+} as const;
