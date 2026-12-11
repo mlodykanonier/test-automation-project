@@ -2,7 +2,12 @@
   "name": "test-automation-project",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
@@ -10,6 +15,7 @@
   "devDependencies": {
     "@playwright/test": "^1.65.0",
     "@types/node": "^26.6.6",
-    "dotenv": "^18.0.10"
+    "dotenv": "^18.0.10",
+    "typescript": "^7.0.2"
   }
 }
