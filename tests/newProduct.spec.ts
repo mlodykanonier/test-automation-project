@@ -43,10 +43,10 @@ test.describe('Product tests', () => {
     await expect(newProductPage.addNewProductMessage).toContainText(
       product.name,
     );
-
-    // Act
     await page.goBack();
     await expect(page).toHaveURL(/\/diary/);
+
+    // Act
     await diaryPage.searchInput.fill(product.name);
 
     // Assert
