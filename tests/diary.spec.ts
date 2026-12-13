@@ -1,5 +1,21 @@
 import { loggedInTest as test, expect } from '../fixtures';
+import type { DiaryPage } from '../pages/diary.page';
 import { dateData } from '../test-data/date.data';
+
+const boundaryCases = [
+  {
+    id: 'TC-14.4.1',
+    name: 'previous day button is disabled on the minimum date',
+    date: dateData.minDate,
+    button: (diaryPage: DiaryPage) => diaryPage.moveToPreviousDayButton,
+  },
+  {
+    id: 'TC-14.4.2',
+    name: 'next day button is disabled on the maximum date',
+    date: dateData.maxDate,
+    button: (diaryPage: DiaryPage) => diaryPage.moveToNextDayButton,
+  },
+];
 
 test.describe('Diary tests', () => {
   test('TC-06.1: successful product search with full query', async ({
@@ -282,29 +298,17 @@ test.describe('Diary tests', () => {
     await expect(diaryPage.breakfastSection.entries).toHaveCount(0);
   });
 
-  test('TC-14.4.1: previous day button is disabled on the minimum date (2000-01-01)', async ({
-    diaryPage,
-  }) => {
-    // Arrange
+  for (const boundary of boundaryCases) {
+    test(`${boundary.id}: ${boundary.name} (${boundary.date})`, async ({
+      diaryPage,
+    }) => {
+      // Arrange
+      await diaryPage.openDiaryForDate(boundary.date);
 
-    // Act
-    await diaryPage.openDiaryForDate(dateData.minDate);
-
-    // Assert
-    await expect(diaryPage.moveToPreviousDayButton).toBeDisabled();
-  });
-
-  test('TC-14.4.2: next day button is disabled on the maximum date (2100-12-31)', async ({
-    diaryPage,
-  }) => {
-    // Arrange
-
-    // Act
-    await diaryPage.openDiaryForDate(dateData.maxDate);
-
-    // Assert
-    await expect(diaryPage.moveToNextDayButton).toBeDisabled();
-  });
+      // Assert
+      await expect(boundary.button(diaryPage)).toBeDisabled();
+    });
+  }
 
   test('TC-14.5.1: invalid date format in the URL shows the current day with an error message', async ({
     diaryPage,
