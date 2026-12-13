@@ -1,27 +1,15 @@
-import { test, expect } from '@playwright/test';
+import { loggedInTest as test, expect } from '../fixtures';
 import { LoginPage } from '../pages/login.page';
-import { loginData } from '../test-data/login.data';
 import { DiaryPage } from '../pages/diary.page';
-import { NewProductPage } from '../pages/newProduct.page';
+import { loginData } from '../test-data/login.data';
 import { NewProduct, productData } from '../test-data/product.data';
 
 test.describe('Product tests', () => {
-  let newProductPage: NewProductPage;
-
-  test.beforeEach(async ({ page }) => {
-    const validEmail = loginData.validEmail;
-    const validPassword = loginData.validPassword;
-
-    await page.goto('/');
-    const loginPage = new LoginPage(page);
-    await loginPage.login(validEmail, validPassword);
-
-    newProductPage = new NewProductPage(page);
-  });
-
-  test('TC-12.1: successful add of a custom product', async ({ page }) => {
+  test('TC-12.1: successful add of a custom product', async ({
+    diaryPage,
+    newProductPage,
+  }) => {
     // Arrange
-    const diaryPage = new DiaryPage(page);
     await diaryPage.topMenu.newProductLink.click();
 
     const product: NewProduct = {
@@ -40,10 +28,11 @@ test.describe('Product tests', () => {
   });
 
   test('TC-12.2: successful search of a custom product by its author', async ({
+    diaryPage,
+    newProductPage,
     page,
   }) => {
     // Arrange
-    const diaryPage = new DiaryPage(page);
     await diaryPage.topMenu.newProductLink.click();
 
     const product: NewProduct = {
@@ -66,11 +55,12 @@ test.describe('Product tests', () => {
   });
 
   test('TC-12.3: custom product is not visible to another user', async ({
-    page,
+    diaryPage,
+    newProductPage,
     browser,
   }) => {
     // Arrange: author (default page, logged in by beforeEach) saves the product
-    const diaryPage = new DiaryPage(page);
+
     await diaryPage.topMenu.newProductLink.click();
 
     const product: NewProduct = {
@@ -107,10 +97,10 @@ test.describe('Product tests', () => {
   });
 
   test('TC-13.1: unsuccessful add of a custom product with an empty name', async ({
-    page,
+    newProductPage,
+    diaryPage,
   }) => {
     // Arrange
-    const diaryPage = new DiaryPage(page);
     await diaryPage.topMenu.newProductLink.click();
 
     const product: NewProduct = {
@@ -128,10 +118,10 @@ test.describe('Product tests', () => {
   });
 
   test('TC-13.2: unsuccessful add of a custom product with calories above the maximum (901)', async ({
-    page,
+    diaryPage,
+    newProductPage,
   }) => {
     // Arrange
-    const diaryPage = new DiaryPage(page);
     await diaryPage.topMenu.newProductLink.click();
 
     const product: NewProduct = {
@@ -150,10 +140,10 @@ test.describe('Product tests', () => {
   });
 
   test('TC-13.3: unsuccessful add of a custom product with protein above the maximum (101)', async ({
-    page,
+    diaryPage,
+    newProductPage,
   }) => {
     // Arrange
-    const diaryPage = new DiaryPage(page);
     await diaryPage.topMenu.newProductLink.click();
 
     const product: NewProduct = {
