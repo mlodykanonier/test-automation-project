@@ -32,3 +32,12 @@ export const dateData = {
   // fixed "current day" for TC-14.5
   fixedToday: '2031-03-15',
 } as const;
+
+export const invalidDateCases = [
+  {
+    id: 'TC-14.5.1',
+    name: 'invalid date format',
+    date: dateData.invalidFormatDate,
+  },
+  { id: 'TC-14.5.2', name: 'date out of range', date: dateData.belowRangeDate },
+] as const;

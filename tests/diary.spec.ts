@@ -1,6 +1,6 @@
 import { loggedInTest as test, expect } from '../fixtures';
 import type { DiaryPage } from '../pages/diary.page';
-import { dateData } from '../test-data/date.data';
+import { dateData, invalidDateCases } from '../test-data/date.data';
 
 const boundaryCases = [
   {
@@ -310,43 +310,28 @@ test.describe('Diary tests', () => {
     });
   }
 
-  test('TC-14.5.1: invalid date format in the URL shows the current day with an error message', async ({
-    diaryPage,
-    page,
-  }) => {
-    // Arrange
-    await page.clock.setFixedTime(new Date(`${dateData.fixedToday}T12:00:00`));
+  for (const invalidDate of invalidDateCases) {
+    test(`${invalidDate.id}: ${invalidDate.name} in the URL shows the current day with an error message`, async ({
+      diaryPage,
+      page,
+    }) => {
+      // Arrange
+      await page.clock.setFixedTime(
+        new Date(`${dateData.fixedToday}T12:00:00`),
+      );
 
-    // Act
-    await diaryPage.openDiaryForDate(dateData.invalidFormatDate);
+      // Act
+      await diaryPage.openDiaryForDate(invalidDate.date);
 
-    // Assert
-    await expect(diaryPage.dateErrorMessage).toHaveText(
-      'Nieprawidłowa data. Wyświetlono dzień bieżący.',
-    );
-    await expect(diaryPage.diaryHeading).toHaveText(
-      `Dziennik: ${dateData.fixedToday}`,
-    );
-  });
-
-  test('TC-14.5.2: date out of range in the URL shows the current day with an error message', async ({
-    diaryPage,
-    page,
-  }) => {
-    // Arrange
-    await page.clock.setFixedTime(new Date(`${dateData.fixedToday}T12:00:00`));
-
-    // Act
-    await diaryPage.openDiaryForDate(dateData.belowRangeDate);
-
-    // Assert
-    await expect(diaryPage.dateErrorMessage).toHaveText(
-      'Nieprawidłowa data. Wyświetlono dzień bieżący.',
-    );
-    await expect(diaryPage.diaryHeading).toHaveText(
-      `Dziennik: ${dateData.fixedToday}`,
-    );
-  });
+      // Assert
+      await expect(diaryPage.dateErrorMessage).toHaveText(
+        'Nieprawidłowa data. Wyświetlono dzień bieżący.',
+      );
+      await expect(diaryPage.diaryHeading).toHaveText(
+        `Dziennik: ${dateData.fixedToday}`,
+      );
+    });
+  }
 
   test('TC-16: day summary shows zero totals for a day without entries', async ({
     diaryPage,
