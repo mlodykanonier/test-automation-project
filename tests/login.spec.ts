@@ -1,5 +1,6 @@
 import { test, expect } from '../fixtures';
 import { loginData } from '../test-data/login.data';
+import { protectedRoutes } from '../test-data/route.data';
 
 test.describe('Login tests', () => {
   test.beforeEach(async ({ page }) => {
@@ -68,65 +69,28 @@ test.describe('Login tests', () => {
     await expect(loginPage.loginPageHeader).toBeVisible();
   });
 
-  test('TC-05.2: logged-out user cannot access the diary', async ({
-    loginPage,
-    diaryPage,
-    page,
-  }) => {
-    // Arrange
-    const validEmail = loginData.validEmail;
-    const validPassword = loginData.validPassword;
-    await loginPage.login(validEmail, validPassword);
+  for (const route of protectedRoutes) {
+    test(`${route.id}: logged-out user cannot access ${route.name}`, async ({
+      loginPage,
+      diaryPage,
+      page,
+    }) => {
+      // Arrange
+      const validEmail = loginData.validEmail;
+      const validPassword = loginData.validPassword;
+      await loginPage.login(validEmail, validPassword);
+      await diaryPage.topMenu.logoutButton.click();
+      await expect(loginPage.loginPageHeader).toBeVisible();
 
-    // Act
-    await diaryPage.topMenu.logoutButton.click();
-    await page.goto('/diary');
+      // Act
+      await page.goto(route.path);
 
-    // Assert
-    await expect(page).toHaveURL(/\/login$/);
-    await expect(loginPage.loginPageHeader).toBeVisible();
-    await expect(diaryPage.topMenu.logoutButton).not.toBeVisible();
-  });
-
-  test('TC-05.3: logged-out user cannot access the new product form', async ({
-    loginPage,
-    diaryPage,
-    page,
-  }) => {
-    // Arrange
-    const validEmail = loginData.validEmail;
-    const validPassword = loginData.validPassword;
-    await loginPage.login(validEmail, validPassword);
-
-    // Act
-    await diaryPage.topMenu.logoutButton.click();
-    await page.goto('/products/new');
-
-    // Assert
-    await expect(page).toHaveURL(/\/login$/);
-    await expect(loginPage.loginPageHeader).toBeVisible();
-    await expect(diaryPage.topMenu.logoutButton).not.toBeVisible();
-  });
-
-  test('TC-05.4: logged-out user cannot access the profile', async ({
-    loginPage,
-    diaryPage,
-    page,
-  }) => {
-    // Arrange
-    const validEmail = loginData.validEmail;
-    const validPassword = loginData.validPassword;
-    await loginPage.login(validEmail, validPassword);
-
-    // Act
-    await diaryPage.topMenu.logoutButton.click();
-    await page.goto('/profile');
-
-    // Assert
-    await expect(page).toHaveURL(/\/login$/);
-    await expect(loginPage.loginPageHeader).toBeVisible();
-    await expect(diaryPage.topMenu.logoutButton).not.toBeVisible();
-  });
+      // Assert
+      await expect(page).toHaveURL(/\/login$/);
+      await expect(loginPage.loginPageHeader).toBeVisible();
+      await expect(diaryPage.topMenu.logoutButton).not.toBeVisible();
+    });
+  }
 
   test('TC-05.5: registration page is accessible without logging in', async ({
     registerPage,
