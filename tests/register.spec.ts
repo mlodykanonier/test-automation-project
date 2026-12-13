@@ -17,7 +17,7 @@ test.describe('Register tests', () => {
     const validPassword = loginData.validPassword;
 
     // Act
-    await registerPage.submitRegistration(uniqueEmail, validPassword);
+    await registerPage.register(uniqueEmail, validPassword);
 
     // Assert
     await expect(page).toHaveURL(/\/diary$/);

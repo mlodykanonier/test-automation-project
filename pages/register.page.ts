@@ -53,4 +53,10 @@ export class RegisterPage {
     await this.passwordInput.fill(password);
     await this.confirmPasswordInput.fill(confirmPassword);
   }
+
+  // happy path only: waits until the user lands on the diary
+  async register(email: string, password: string): Promise<void> {
+    await this.submitRegistration(email, password);
+    await this.page.waitForURL('**/diary');
+  }
 }

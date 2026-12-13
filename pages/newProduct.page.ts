@@ -50,4 +50,10 @@ export class NewProductPage {
     await this.fillNewProductForm(product);
     await this.addNewProductSubmitButton.click();
   }
+
+  // happy path only: waits until the success message with the product name appears
+  async addProduct(product: NewProduct): Promise<void> {
+    await this.submitNewProductForm(product);
+    await this.addNewProductMessage.filter({ hasText: product.name }).waitFor();
+  }
 }

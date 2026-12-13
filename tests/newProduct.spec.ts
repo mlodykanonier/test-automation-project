@@ -43,10 +43,7 @@ test.describe('Product tests', () => {
       ...productData.customProduct,
       name: productData.uniqueProductName(),
     };
-    await newProductPage.submitNewProductForm(product);
-    await expect(newProductPage.addNewProductMessage).toContainText(
-      product.name,
-    );
+    await newProductPage.addProduct(product);
     await page.goBack();
     await expect(page).toHaveURL(/\/diary/);
 
@@ -70,10 +67,7 @@ test.describe('Product tests', () => {
       ...productData.customProduct,
       name: productData.uniqueProductName(),
     };
-    await newProductPage.submitNewProductForm(product);
-    await expect(newProductPage.addNewProductMessage).toContainText(
-      product.name,
-    );
+    await newProductPage.addProduct(product);
 
     // Arrange: observer logs in in a separate browser context
     const observerContext = await browser.newContext();
