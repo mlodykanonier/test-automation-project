@@ -2,7 +2,11 @@ import { loggedInTest as test, expect } from '../fixtures';
 import { LoginPage } from '../pages/login.page';
 import { DiaryPage } from '../pages/diary.page';
 import { loginData } from '../test-data/login.data';
-import { NewProduct, productData } from '../test-data/product.data';
+import {
+  NewProduct,
+  productData,
+  invalidProductCases,
+} from '../test-data/product.data';
 
 test.describe('Product tests', () => {
   test('TC-12.1: successful add of a custom product', async ({
@@ -59,8 +63,7 @@ test.describe('Product tests', () => {
     newProductPage,
     browser,
   }) => {
-    // Arrange: author (default page, logged in by beforeEach) saves the product
-
+    // Arrange: author (default page, logged in logged in by the loggedInTest fixture) saves the product
     await diaryPage.topMenu.newProductLink.click();
 
     const product: NewProduct = {
@@ -96,68 +99,26 @@ test.describe('Product tests', () => {
     }
   });
 
-  test('TC-13.1: unsuccessful add of a custom product with an empty name', async ({
-    newProductPage,
-    diaryPage,
-  }) => {
-    // Arrange
-    await diaryPage.topMenu.newProductLink.click();
+  for (const invalid of invalidProductCases) {
+    test(`${invalid.id}: unsuccessful add of a custom product with ${invalid.name}`, async ({
+      diaryPage,
+      newProductPage,
+    }) => {
+      // Arrange
+      await diaryPage.topMenu.newProductLink.click();
+      const product: NewProduct = {
+        ...productData.customProduct,
+        name: productData.uniqueProductName(),
+        ...invalid.override,
+      };
 
-    const product: NewProduct = {
-      ...productData.customProduct,
-      name: '',
-    };
+      // Act
+      await newProductPage.submitNewProductForm(product);
 
-    // Act
-    await newProductPage.submitNewProductForm(product);
-
-    // Assert
-    await expect(newProductPage.addNewProductMessage).toHaveText(
-      'Nazwa produktu musi mieć od 1 do 200 znaków.',
-    );
-  });
-
-  test('TC-13.2: unsuccessful add of a custom product with calories above the maximum (901)', async ({
-    diaryPage,
-    newProductPage,
-  }) => {
-    // Arrange
-    await diaryPage.topMenu.newProductLink.click();
-
-    const product: NewProduct = {
-      ...productData.customProduct,
-      name: productData.uniqueProductName(),
-      kcal: '901',
-    };
-
-    // Act
-    await newProductPage.submitNewProductForm(product);
-
-    // Assert
-    await expect(newProductPage.addNewProductMessage).toHaveText(
-      'Pole „Kalorie (kcal / 100 g)" musi być liczbą z zakresu 0–900.',
-    );
-  });
-
-  test('TC-13.3: unsuccessful add of a custom product with protein above the maximum (101)', async ({
-    diaryPage,
-    newProductPage,
-  }) => {
-    // Arrange
-    await diaryPage.topMenu.newProductLink.click();
-
-    const product: NewProduct = {
-      ...productData.customProduct,
-      name: productData.uniqueProductName(),
-      protein: '101',
-    };
-
-    // Act
-    await newProductPage.submitNewProductForm(product);
-
-    // Assert
-    await expect(newProductPage.addNewProductMessage).toHaveText(
-      'Pole „Białko (g / 100 g)" musi być liczbą z zakresu 0–100.',
-    );
-  });
+      // Assert
+      await expect(newProductPage.addNewProductMessage).toHaveText(
+        invalid.message,
+      );
+    });
+  }
 });
