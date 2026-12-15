@@ -1,5 +1,7 @@
 # test-automation-project
 
+[![E2E tests](https://github.com/mlodykanonier/test-automation-project/actions/workflows/e2e.yaml/badge.svg)](https://github.com/mlodykanonier/test-automation-project/actions/workflows/e2e.yaml)
+
 A GUI test automation framework for web applications, written in TypeScript with Playwright.
 The project is developed as part of an engineering thesis (Vistula University of Finance and Business, Computer Science)
 and is used to test **NutriLog**, a food diary web application.
@@ -54,7 +56,7 @@ Key design decisions:
 
 ## Requirements
 
-- Node.js 22 or newer.
+- Node.js 22 or newer (CI uses the current LTS version).
 - A running NutriLog instance with the test reset endpoint enabled
   (`POST /api/v1/test/reset`, available when `ENABLE_TEST_RESET=true` is set on the application side).
 - Test accounts `tester-1@nutrilog.test`, `tester-2@nutrilog.test`, and so on, sharing one password. The reset endpoint
@@ -110,8 +112,26 @@ adjusting the number of accounts manually.
 - An HTML report is generated after every run (`playwright-report/`).
 - A trace is recorded for failed tests and can be opened in Trace Viewer
   (`npx playwright show-trace <file.zip>`).
-- When the `CI` environment variable is set, a JUnit XML report (`results/junit.xml`) is also produced,
-  failed tests are retried up to 2 times, and leaving `test.only` in the code fails the run.
+- When the `CI` environment variable is set, a JUnit XML report (`results/junit.xml`) is also produced
+  and leaving `test.only` in the code fails the run.
+- Failed tests are not retried (`retries: 0`), also in CI. A retry would see data created by the first attempt
+  and could hide flaky tests.
+
+## Continuous integration
+
+The workflow `.github/workflows/e2e.yaml` (GitHub Actions) runs the tests against the deployed application.
+
+- **Triggers:** push and pull request to `master`, and manual start (`workflow_dispatch`).
+- **Steps:** checkout, Node.js (LTS, npm cache), `npm ci`, `npm run typecheck`, installation of Chromium,
+  `npm test`.
+- **Configuration:** the repository variable `BASE_URL` and the repository secrets `RESET_TOKEN` and
+  `TESTER_PASSWORD` (Settings → Secrets and variables → Actions). There is no `.env` file in CI.
+- **Concurrency:** runs are queued (group `e2e-railway`, without cancelling a running one), because the reset at the
+  start of a run clears the data of the shared application instance.
+- **Artifacts:** the HTML report is uploaded after every run, traces (`test-results/`) only when the run fails.
+  Both are kept for 7 days. Traces may contain values typed into forms, including the test account password.
+- **Limitations:** runs started from forks do not receive the secrets. Running the tests locally against the same
+  instance while a CI run is in progress resets its data and can make the run fail.
 
 ## Conventions
 
