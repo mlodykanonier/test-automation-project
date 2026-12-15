@@ -20,7 +20,7 @@ export default defineConfig({
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
+  retries: 0,
   /* 4 workers by default (Stage 3 measurements); each worker uses its own test account (see fixtures/index.ts) */
   workers: 4,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
@@ -35,7 +35,7 @@ export default defineConfig({
     /* Base URL to use in actions like `await page.goto('')`. */
     baseURL: process.env.BASE_URL,
 
-    /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
+    /* Collect trace when test fails. See https://playwright.dev/docs/trace-viewer */
     trace: 'retain-on-failure',
   },
 
