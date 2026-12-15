@@ -1,7 +1,6 @@
 import { loggedInTest as test, expect } from '../fixtures';
 import { LoginPage } from '../pages/login.page';
 import { DiaryPage } from '../pages/diary.page';
-import { loginData } from '../test-data/login.data';
 import {
   NewProduct,
   productData,
@@ -59,8 +58,9 @@ test.describe('Product tests', () => {
     diaryPage,
     newProductPage,
     browser,
+    observerAccount,
   }) => {
-    // Arrange: author (default page, logged in logged in by the loggedInTest fixture) saves the product
+    // Arrange: author (default page, logged in by the loggedInTest fixture) saves the product
     await diaryPage.topMenu.newProductLink.click();
 
     const product: NewProduct = {
@@ -78,8 +78,8 @@ test.describe('Product tests', () => {
 
       await observerPage.goto('/login');
       await observerLoginPage.login(
-        loginData.observerEmail,
-        loginData.validPassword,
+        observerAccount.email,
+        observerAccount.password,
       );
 
       // Act

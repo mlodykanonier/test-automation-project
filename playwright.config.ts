@@ -21,7 +21,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
   retries: process.env.CI ? 2 : 0,
-  /* One worker for now: all tests share one account (see dateData / account fixture plan) */
+  /* Default 1 worker; each worker uses its own test account (see fixtures/index.ts), use --workers=N to run in parallel */
   workers: 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   reporter: process.env.CI

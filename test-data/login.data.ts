@@ -2,8 +2,7 @@ import { env } from '../config/env';
 const PASSWORD_MAX_LENGTH = 128;
 
 export const loginData = {
-  validEmail: 'tester-1@nutrilog.test',
-  observerEmail: 'tester-2@nutrilog.test',
+  testerEmail: (n: number): string => `tester-${n}@nutrilog.test`,
   validPassword: env.testerPassword,
   mismatchedPassword: 'D7c96fe5@',
   shortPassword: 'D7c96ff',

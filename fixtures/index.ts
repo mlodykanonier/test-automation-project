@@ -14,8 +14,36 @@ type PageObjects = {
   newProductPage: NewProductPage;
 };
 
-// plain test: page objects only, no side effects
-export const test = base.extend<PageObjects>({
+type Account = { email: string; password: string };
+
+// created once per worker
+type WorkerFixtures = {
+  // worker k uses tester-k, so parallel workers never share an account
+  account: Account;
+  // last account of the pool, read-only checks only
+  observerAccount: Account;
+};
+
+// plain test: page objects and test accounts, no side effects
+export const test = base.extend<PageObjects, WorkerFixtures>({
+  account: [
+    async ({}, use, workerInfo) => {
+      await use({
+        email: loginData.testerEmail(workerInfo.parallelIndex + 1),
+        password: loginData.validPassword,
+      });
+    },
+    { scope: 'worker' },
+  ],
+  observerAccount: [
+    async ({}, use, workerInfo) => {
+      await use({
+        email: loginData.testerEmail(workerInfo.config.workers + 1),
+        password: loginData.validPassword,
+      });
+    },
+    { scope: 'worker' },
+  ],
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
@@ -33,14 +61,11 @@ export const test = base.extend<PageObjects>({
   },
 });
 
-// the default page is logged in with the main test account
+// the default page is logged in with the worker's account
 export const loggedInTest = test.extend({
-  page: async ({ page }, use) => {
+  page: async ({ page, account }, use) => {
     await page.goto('/');
-    await new LoginPage(page).login(
-      loginData.validEmail,
-      loginData.validPassword,
-    );
+    await new LoginPage(page).login(account.email, account.password);
     await use(page);
   },
 });

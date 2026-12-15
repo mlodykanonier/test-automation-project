@@ -26,9 +26,10 @@ test.describe('Register tests', () => {
 
   test('TC-02.1: registration with an already registered email', async ({
     registerPage,
+    account,
   }) => {
-    // Arrange
-    const registeredEmail = loginData.validEmail;
+    // Arrange: an email of an existing pool account
+    const registeredEmail = account.email;
     const validPassword = loginData.validPassword;
 
     // Act

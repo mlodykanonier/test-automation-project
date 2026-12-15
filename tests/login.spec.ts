@@ -6,17 +6,17 @@ test.describe('Login tests', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
   });
+  
   test('TC-03: successful login with valid credentials', async ({
     loginPage,
     diaryPage,
     page,
+    account,
   }) => {
-    // Arrange
-    const validEmail = loginData.validEmail;
-    const validPassword = loginData.validPassword;
+    // Arrange: empty, as the test starts from the login page
 
     // Act
-    await loginPage.login(validEmail, validPassword);
+    await loginPage.login(account.email, account.password);
 
     // Assert
     await expect(page).toHaveURL(/\/diary$/);
@@ -26,13 +26,12 @@ test.describe('Login tests', () => {
   test('TC-04.1: unsuccessful login with existing email and incorrect password', async ({
     loginPage,
     page,
+    account,
   }) => {
-    // Arrange
-    const validEmail = loginData.validEmail;
-    const wrongPassword = loginData.mismatchedPassword;
+    // Arrange: empty, as the test starts from the login page
 
     // Act
-    await loginPage.submitLogin(validEmail, wrongPassword);
+    await loginPage.submitLogin(account.email, loginData.mismatchedPassword);
 
     // Assert
     await expect(loginPage.loginErrorMessage).toBeVisible();
@@ -55,11 +54,14 @@ test.describe('Login tests', () => {
     await expect(page).toHaveURL(/\/login$/);
   });
 
-  test('TC-05.1: successful logout', async ({ loginPage, diaryPage, page }) => {
+  test('TC-05.1: successful logout', async ({
+    loginPage,
+    diaryPage,
+    page,
+    account,
+  }) => {
     // Arrange
-    const validEmail = loginData.validEmail;
-    const validPassword = loginData.validPassword;
-    await loginPage.login(validEmail, validPassword);
+    await loginPage.login(account.email, account.password);
 
     // Act
     await diaryPage.topMenu.logoutButton.click();
@@ -74,11 +76,10 @@ test.describe('Login tests', () => {
       loginPage,
       diaryPage,
       page,
+      account,
     }) => {
       // Arrange
-      const validEmail = loginData.validEmail;
-      const validPassword = loginData.validPassword;
-      await loginPage.login(validEmail, validPassword);
+      await loginPage.login(account.email, account.password);
       await diaryPage.topMenu.logoutButton.click();
       await expect(loginPage.loginPageHeader).toBeVisible();
 
