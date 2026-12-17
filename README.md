@@ -146,6 +146,7 @@ The workflow `.github/workflows/e2e.yaml` (GitHub Actions) runs the tests agains
 | `v0.1-first-version` | first complete version of the tests with page objects, without fixtures |
 | `v0.2-refactored` | refactoring: fixtures, components, parametrized tests, shortcuts in page objects |
 | `v0.3-parallel` | separate test account for each worker, 4 workers by default |
+| `v0.4-ci` | GitHub Actions workflow, no test retries, CI documentation |
 
 ## Author
 
